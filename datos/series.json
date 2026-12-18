@@ -1,0 +1,7 @@
+{
+  "_nota": "Códigos de las series del Banco Central (BDE). Si un código queda vacío, el script lo busca solo por el título y lo anota aquí.",
+  "imacec": {
+    "imacec":    {"codigo": "", "debe_tener": ["imacec"], "no_debe_tener": ["minero", "desestacionalizad"]},
+    "no_minero": {"codigo": "", "debe_tener": ["imacec", "no minero"], "no_debe_tener": ["desestacionalizad"]}
+  }
+}

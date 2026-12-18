@@ -1,0 +1,39 @@
+# Actualiza datos/imacec.json desde la API del Banco Central.
+# El Imacec se publica alrededor del día 1 de cada mes a las 08:30 de Chile;
+# el cron prueba del 1 al 3, dos veces al día, y solo guarda si hay datos nuevos.
+# También se puede correr a mano: pestaña Actions → "Datos Imacec" → Run workflow.
+name: Datos Imacec
+
+on:
+  schedule:
+    - cron: "0 12 1-3 * *"   # 09:00 en Chile (horario de verano)
+    - cron: "0 16 1-3 * *"   # 13:00 en Chile, por si el primer intento llegó antes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-flash
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar el Imacec del Banco Central
+        env:
+          BCCH_USER: ${{ secrets.BCCH_USER }}
+          BCCH_PASS: ${{ secrets.BCCH_PASS }}
+        run: python scripts/actualizar_imacec.py
+      - name: Guardar si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898469+github-actions[bot]@users.noreply.github.com"
+          git add datos/
+          git diff --cached --quiet || git commit -m "Actualiza datos del Imacec"
+          git push
