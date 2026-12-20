@@ -20,6 +20,13 @@ SERIES = os.path.join(RAIZ, "datos", "series.json")
 MESES = 24  # cuántos meses se guardan; la página muestra los últimos 13
 
 
+def aviso(texto):
+    """Escribe en el registro y, dentro de GitHub Actions, como anotación visible."""
+    print(texto)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::notice::" + texto.replace("\n", "%0A"))
+
+
 def llamar(**params):
     params.update(user=os.environ["BCCH_USER"], **{"pass": os.environ["BCCH_PASS"]})
     url = API + "?" + urllib.parse.urlencode(params)
@@ -43,11 +50,10 @@ def buscar(regla):
     hallados = [s for s in infos if cumple(s)]
     if len(hallados) != 1:
         cand = [s for s in infos if "imacec" in (s.get("spanishTitle") or "").lower()]
-        print("No pude elegir una sola serie. Candidatas con 'Imacec' en el título:")
-        for s in cand:
-            print("  %s  |  %s" % (s.get("seriesId"), s.get("spanishTitle")))
+        aviso("No pude elegir una sola serie (%d coincidencias). Candidatas con 'Imacec' en el título:\n" % len(hallados)
+              + "\n".join("%s | %s" % (s.get("seriesId"), s.get("spanishTitle")) for s in cand[:60]))
         sys.exit("Completa el código a mano en datos/series.json")
-    print("Serie elegida: %s | %s" % (hallados[0]["seriesId"], hallados[0]["spanishTitle"]))
+    aviso("Serie elegida: %s | %s" % (hallados[0]["seriesId"], hallados[0]["spanishTitle"]))
     return hallados[0]["seriesId"]
 
 
@@ -95,12 +101,12 @@ def main():
         with open(DATOS, encoding="utf-8") as f:
             previo = json.load(f)
     if previo and previo.get("meses") == datos["meses"] and not previo.get("nota"):
-        print("Sin datos nuevos (último mes: %s)." % ultimo)
+        aviso("Sin datos nuevos (último mes: %s)." % ultimo)
     else:
         with open(DATOS, "w", encoding="utf-8") as f:
             json.dump(datos, f, ensure_ascii=False, indent=2)
             f.write("\n")
-        print("Imacec actualizado hasta %s: %s %%" % (ultimo, total[ultimo]))
+        aviso("Imacec actualizado hasta %s: %s %%, no minero %s %%" % (ultimo, total[ultimo], nomin.get(ultimo)))
 
     if cambio_conf:
         with open(SERIES, "w", encoding="utf-8") as f:
