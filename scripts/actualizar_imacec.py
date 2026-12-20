@@ -28,7 +28,8 @@ def aviso(texto):
 
 
 def llamar(**params):
-    usuario, clave = os.environ.get("BCCH_USER", ""), os.environ.get("BCCH_PASS", "")
+    usuario = os.environ.get("BCCH_USER", "").strip()
+    clave = os.environ.get("BCCH_PASS", "").strip("\r\n")
     if not usuario or not clave:
         sys.exit("Faltan los secrets BCCH_BDE_USER y/o BCCH_BDE_PASS en el repositorio")
     params.update(user=usuario, **{"pass": clave})
