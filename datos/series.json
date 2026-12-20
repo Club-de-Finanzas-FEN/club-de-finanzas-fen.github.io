@@ -29,10 +29,15 @@
     "fuente": "Banco Central de Chile, Base de Datos Estadísticos, con datos del INE (series empalmadas por tasas)",
     "unidad": "variación, %",
     "historia_desde": "1988-01-01",
-    "buscar": [
-      "ipc"
-    ],
+    "buscar": [],
     "buscar_prefijo": "F074.",
+    "buscar_excluir": [
+      ".U0",
+      ".DI",
+      ".DIV",
+      ".G0",
+      ".SG"
+    ],
     "columnas": {
       "anual": {
         "medida": "var_anual",
