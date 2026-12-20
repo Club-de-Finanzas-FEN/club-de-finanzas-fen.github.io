@@ -1837,7 +1837,72 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     figura.appendChild(pie);
   }
 
-  var GRAFICOS = { imacec: dibujarImacec };
+  function dibujarIpc(d) {
+    var meses = d.meses.slice(-13);
+    var todos = [2, 4];
+    meses.forEach(function (m) { [m.mensual, m.anual, m.sae].forEach(function (v) { if (v !== null && v !== undefined) { todos.push(v); } }); });
+    var lo = Math.floor(Math.min.apply(null, todos.concat([0])) - 0.35), hi = Math.ceil(Math.max.apply(null, todos) + 0.3);
+
+    figura.hidden = false;
+    var W = Math.max(330, Math.min(760, figura.clientWidth - 36)), H = W < 500 ? 250 : 290, ml = 26, mr = 30, mt = 18, mb = 40;
+    var iw = W - ml - mr, ih = H - mt - mb, paso = iw / meses.length;
+    function y(v) { return mt + (hi - v) / (hi - lo) * ih; }
+    function x(i) { return ml + paso * (i + 0.5); }
+    var css = getComputedStyle(document.documentElement);
+    var azul = css.getPropertyValue("--azul").trim(), tinta = css.getPropertyValue("--tinta").trim();
+    var rojo = "#C4453B", ambar = "#D08A10";
+
+    var svg = el("svg", {"class": "gf-svg", viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "IPC, variación mensual y anual de los últimos 13 meses"});
+    /* rango de tolerancia de la meta (2% a 4%) */
+    svg.appendChild(el("rect", {x: ml, y: y(4), width: iw, height: y(2) - y(4), fill: azul, "fill-opacity": 0.07}));
+    for (var g = lo; g <= hi; g++) {
+      svg.appendChild(el("line", {"class": g === 0 ? "gf-cero" : "gf-grilla", x1: ml, x2: W - mr, y1: y(g), y2: y(g)}));
+      svg.appendChild(el("text", {x: ml - 6, y: y(g) + 4, "text-anchor": "end"}, String(g)));
+    }
+    svg.appendChild(el("line", {x1: ml, x2: W - mr, y1: y(3), y2: y(3), stroke: azul, "stroke-width": 1.2, "stroke-dasharray": "2 3", "stroke-opacity": 0.8}));
+    meses.forEach(function (m, i) {
+      var v = m.mensual, bw = paso * 0.58;
+      if (v !== null && v !== undefined) {
+        svg.appendChild(el("rect", {x: x(i) - bw / 2, y: Math.min(y(v), y(0)), width: bw,
+          height: Math.max(1, Math.abs(y(v) - y(0))), fill: v >= 0 ? azul : rojo, rx: 2}));
+        svg.appendChild(el("text", {"class": "gf-valor", x: x(i), y: v >= 0 ? y(v) - 5 : y(v) + 13, "text-anchor": "middle"}, fmt(v)));
+      }
+      var mm = +m.mes.slice(5, 7) - 1, etq = W < 500 ? MESES[mm].slice(0, 3) : MESES[mm];
+      svg.appendChild(el("text", {x: x(i), y: H - mb + 18, "text-anchor": "middle", style: W < 500 ? "font-size:9.5px" : ""}, etq));
+      if (mm === 0 || i === 0) { svg.appendChild(el("text", {x: x(i), y: H - mb + 32, "text-anchor": "middle"}, m.mes.slice(0, 4))); }
+    });
+    [["anual", tinta, ""], ["sae", ambar, "5 4"]].forEach(function (s) {
+      var vals = meses.map(function (m) { return m[s[0]] === undefined ? null : m[s[0]]; }), pts = [];
+      vals.forEach(function (v, i) { if (v !== null) { pts.push(x(i).toFixed(1) + "," + y(v).toFixed(1)); } });
+      if (pts.length < 2) { return; }
+      var at = {points: pts.join(" "), fill: "none", stroke: s[1], "stroke-width": 2.4, "stroke-linejoin": "round"};
+      if (s[2]) { at["stroke-dasharray"] = s[2]; }
+      svg.appendChild(el("polyline", at));
+      vals.forEach(function (v, i) { if (v !== null) { svg.appendChild(el("circle", {cx: x(i), cy: y(v), r: 3, fill: s[1], stroke: "var(--pliego)", "stroke-width": 1.2})); } });
+      var u = vals.length - 1;
+      if (vals[u] !== null) { svg.appendChild(el("text", {"class": "gf-valor", x: x(u) + 7, y: y(vals[u]) + 4, style: "fill:" + s[1]}, fmt(vals[u]))); }
+    });
+
+    var ult = meses[meses.length - 1].mes, mesTxt = MESES[+ult.slice(5, 7) - 1] + " " + ult.slice(0, 4);
+    figura.innerHTML =
+      '<p class="gf-titulo">IPC: inflación mensual y en 12 meses</p>' +
+      '<p class="gf-sub">' + d.unidad + ', último dato ' + mesTxt + '</p>' +
+      '<ul class="gf-leyenda">' +
+        '<li><i style="background:' + azul + '"></i><i style="background:' + rojo + ';margin-left:-4px"></i>Variación mensual</li>' +
+        '<li><i class="linea" style="background:' + tinta + '"></i>Variación en 12 meses</li>' +
+        '<li><i class="linea" style="background:' + ambar + '"></i>IPC SAE en 12 meses</li>' +
+        '<li><i class="linea" style="background:none;border-top:2px dotted ' + azul + ';height:0"></i>Meta 3% (franja 2% a 4%)</li>' +
+      '</ul>';
+    figura.appendChild(svg);
+    var pie = document.createElement("p");
+    pie.className = "gf-pie";
+    pie.innerHTML = 'IPC SAE: sin alimentos ni energía. Meta de inflación del Banco Central: 3% con rango de tolerancia de 2% a 4%. Fuente: ' + d.fuente + '. Actualizado el ' + d.actualizado + '.' +
+      (d.nota ? ' <span class="gf-aviso">' + d.nota + '</span>' : '');
+    figura.appendChild(pie);
+  }
+
+  var GRAFICOS = { imacec: dibujarImacec, ipc: dibujarIpc };
   var cacheDatos = {};
 
   function mostrarGrafico(tema) {

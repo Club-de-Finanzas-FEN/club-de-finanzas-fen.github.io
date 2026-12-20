@@ -22,5 +22,45 @@
         "F032.IMC.IND.Z.Z.2008.N03.Z.0.M"
       ]
     }
+  },
+  "ipc": {
+    "archivo": "datos/ipc.json",
+    "indicador": "IPC",
+    "fuente": "Banco Central de Chile, Base de Datos Estadísticos, con datos del INE (series empalmadas)",
+    "unidad": "variación, %",
+    "historia_desde": "1988-01-01",
+    "columnas": {
+      "anual": {
+        "medida": "directo",
+        "codigos": [
+          "F074.IPC.V12.Z.EP23.C.M",
+          "F074.IPC.V12.Z.EP18.C.M",
+          "F074.IPC.IND.Z.EP09.C.M"
+        ]
+      },
+      "mensual": {
+        "medida": "directo",
+        "codigos": [
+          "F074.IPC.VAR.Z.EP23.C.M",
+          "F074.IPC.VAR.Z.EP18.C.M",
+          "F074.IPC.VAR.Z.Z.C.M"
+        ]
+      },
+      "sae": {
+        "medida": "var_anual",
+        "codigos": [
+          "F074.IPCSAE.IND.Z.EP23.Z.M",
+          {
+            "codigo": "F074.IPCSAE.V12.Z.2018.C.M",
+            "medida": "directo"
+          },
+          {
+            "codigo": "F074.IPCSAE.VIN.Z.EP09.C.M",
+            "medida": "directo"
+          }
+        ]
+      }
+    },
+    "calculo": "Inflación anual y mensual del IPC general según la variación oficial publicada (series empalmadas del INE y del Banco Central). IPC SAE (sin alimentos ni energía) anual calculado del índice empalmado base 2023 y, hacia atrás, la variación histórica publicada."
   }
 }
