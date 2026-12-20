@@ -1,10 +1,10 @@
-# Actualiza datos/imacec.json desde la API del Banco Central.
+# Actualiza los archivos de datos/ (Imacec, IPC) desde la API del Banco Central.
 # - Todos los días revisa los últimos meses y guarda solo si hay un dato nuevo o una revisión.
 # - La primera vez (o al correrlo a mano con "Historia completa") baja toda la historia.
-# Correr a mano: pestaña Actions → "Datos Imacec" → Run workflow.
+# Correr a mano: pestaña Actions → "Datos flash" → Run workflow.
 # En una pull request que cambie el script o este archivo, corre igual y deja
 # los datos en la misma rama de la pull request, para revisarlos antes del merge.
-name: Datos Imacec
+name: Datos flash
 
 on:
   schedule:
@@ -12,13 +12,13 @@ on:
   workflow_dispatch:
     inputs:
       completo:
-        description: "Historia completa (volver a bajar todo desde 1986)"
+        description: "Historia completa (volver a bajar todo)"
         type: boolean
         default: false
   pull_request:
     paths:
       - "scripts/actualizar_datos.py"
-      - ".github/workflows/datos-imacec.yml"
+      - ".github/workflows/datos-flash.yml"
       - "datos/series.json"
 
 permissions:
@@ -38,16 +38,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Bajar el Imacec del Banco Central
+      - name: Bajar los datos del Banco Central
         env:
           BCCH_USER: ${{ secrets.BCCH_BDE_USER }}
           BCCH_PASS: ${{ secrets.BCCH_BDE_PASS }}
           COMPLETO: ${{ inputs.completo || 'false' }}
-        run: python scripts/actualizar_datos.py imacec
+        run: python scripts/actualizar_datos.py imacec ipc
       - name: Guardar si hay cambios
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898469+github-actions[bot]@users.noreply.github.com"
           git add datos/
-          git diff --cached --quiet || git commit -m "Actualiza datos del Imacec"
+          git diff --cached --quiet || git commit -m "Actualiza datos del Banco Central"
           git push

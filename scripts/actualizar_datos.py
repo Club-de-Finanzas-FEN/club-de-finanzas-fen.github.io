@@ -1,6 +1,6 @@
 """Actualiza los archivos de datos/ con series del Banco Central de Chile (API BDE).
 
-Uso:  python scripts/actualizar_datos.py imacec [--completo]
+Uso:  python scripts/actualizar_datos.py imacec ipc [--completo]
 
 - Primera vez (o con --completo, o con la variable COMPLETO=true): baja toda la
   historia de cada serie listada en datos/series.json y la empalma por tasas.
@@ -82,12 +82,41 @@ def var_anual(indice):
     return out
 
 
-def columna(codigos, desde, completo):
-    """Variación anual de una columna, empalmando los códigos por orden de prioridad."""
+def var_mensual(indice):
+    """Variación porcentual contra el mes anterior, a un decimal."""
+    out = {}
+    for m, v in indice.items():
+        a, mm = int(m[:4]), int(m[5:7])
+        previo = "%d-%02d" % (a - 1, 12) if mm == 1 else "%d-%02d" % (a, mm - 1)
+        if indice.get(previo):
+            out[m] = round((v / indice[previo] - 1) * 100, 1)
+    return out
+
+
+MEDIDAS = {"var_anual": var_anual, "var_mensual": var_mensual}
+
+
+def buscar(conf):
+    """Lista las series mensuales que calzan con las palabras de 'buscar', para elegir códigos."""
+    infos = llamar(function="SearchSeries", frequency="MONTHLY").get("SeriesInfos") or []
+    pal = [p.lower() for p in conf.get("buscar", [])]
+    pref = conf.get("buscar_prefijo", "")
+    cand = [s for s in infos
+            if (s.get("seriesId") or "").startswith(pref)
+            and all(p in (s.get("spanishTitle") or "").lower() for p in pal)]
+    aviso("Series candidatas para %s (%d):\n" % (conf["indicador"], len(cand))
+          + "\n".join("%s | %s" % (s.get("seriesId"), s.get("spanishTitle")) for s in cand[:150]))
+
+
+def columna(spec, desde, completo):
+    """Una columna del archivo, empalmando los códigos por orden de prioridad."""
+    if isinstance(spec, list):
+        spec = {"codigos": spec}
+    codigos, medida = spec["codigos"], MEDIDAS[spec.get("medida", "var_anual")]
     valores, tramos = {}, []
     for i, codigo in enumerate(codigos if completo else codigos[:1]):
         try:
-            serie = var_anual(traer(codigo, desde))
+            serie = medida(traer(codigo, desde))
         except ErrorAPI as e:
             if i == 0:
                 sys.exit("No pude bajar la serie principal %s: %s" % (codigo, e))
@@ -104,6 +133,9 @@ def columna(codigos, desde, completo):
 def actualizar(nombre, completo_pedido):
     with open(SERIES, encoding="utf-8") as f:
         conf = json.load(f)[nombre]
+    if not all((c if isinstance(c, list) else c["codigos"]) for c in conf["columnas"].values()):
+        buscar(conf)
+        sys.exit("%s: faltan códigos en datos/series.json (ver candidatas arriba)" % conf["indicador"])
     ruta = os.path.join(RAIZ, conf["archivo"])
     previo = None
     if os.path.exists(ruta):
@@ -121,8 +153,8 @@ def actualizar(nombre, completo_pedido):
         desde = dt.date(total // 12, total % 12 + 1, 1)
 
     cols, empalme = {}, {}
-    for col, codigos in conf["columnas"].items():
-        cols[col], empalme[col] = columna(codigos, desde, completo)
+    for col, spec in conf["columnas"].items():
+        cols[col], empalme[col] = columna(spec, desde, completo)
 
     principal = next(iter(conf["columnas"]))
     if completo:
@@ -169,5 +201,14 @@ if __name__ == "__main__":
     if not args:
         sys.exit("Uso: python scripts/actualizar_datos.py <indicador> [--completo]")
     completo = "--completo" in sys.argv or os.environ.get("COMPLETO", "").lower() == "true"
+    fallas = []
     for nombre in args:
-        actualizar(nombre, completo)
+        try:
+            actualizar(nombre, completo)
+        except SystemExit as e:
+            if e.code in (None, 0):
+                continue
+            aviso("Falló %s: %s" % (nombre, e.code))
+            fallas.append(nombre)
+    if fallas:
+        sys.exit("Fallaron: %s (los demás se guardaron igual)" % ", ".join(fallas))

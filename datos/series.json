@@ -22,5 +22,30 @@
         "F032.IMC.IND.Z.Z.2008.N03.Z.0.M"
       ]
     }
+  },
+  "ipc": {
+    "archivo": "datos/ipc.json",
+    "indicador": "IPC",
+    "fuente": "Banco Central de Chile, Base de Datos Estadísticos, con datos del INE (series empalmadas por tasas)",
+    "unidad": "variación, %",
+    "historia_desde": "1988-01-01",
+    "buscar": [
+      "ipc"
+    ],
+    "buscar_prefijo": "F074.",
+    "columnas": {
+      "anual": {
+        "medida": "var_anual",
+        "codigos": []
+      },
+      "mensual": {
+        "medida": "var_mensual",
+        "codigos": []
+      },
+      "sin_volatiles": {
+        "medida": "var_anual",
+        "codigos": []
+      }
+    }
   }
 }
