@@ -1,7 +1,7 @@
 """Actualiza datos/imacec.json con las variaciones anuales del Imacec y del
 Imacec no minero, desde la API del Banco Central de Chile (BDE).
 
-Usa los secrets BCCH_USER y BCCH_PASS. Si un código de serie no está en
+Usa los secrets BCCH_BDE_USER y BCCH_BDE_PASS (el workflow los pasa como BCCH_USER y BCCH_PASS). Si un código de serie no está en
 datos/series.json, lo busca por el título entre las series mensuales y,
 si encuentra exactamente una, lo anota. Si no puede decidir, se detiene sin
 tocar los datos y deja en el registro la lista de candidatas.
@@ -30,7 +30,7 @@ def aviso(texto):
 def llamar(**params):
     usuario, clave = os.environ.get("BCCH_USER", ""), os.environ.get("BCCH_PASS", "")
     if not usuario or not clave:
-        sys.exit("Faltan los secrets BCCH_USER y/o BCCH_PASS en el repositorio")
+        sys.exit("Faltan los secrets BCCH_BDE_USER y/o BCCH_BDE_PASS en el repositorio")
     params.update(user=usuario, **{"pass": clave})
     url = API + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": "club-finanzas-datos/1.0", "Accept": "application/json"})

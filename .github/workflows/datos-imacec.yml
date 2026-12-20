@@ -36,8 +36,8 @@ jobs:
           python-version: "3.12"
       - name: Bajar el Imacec del Banco Central
         env:
-          BCCH_USER: ${{ secrets.BCCH_USER }}
-          BCCH_PASS: ${{ secrets.BCCH_PASS }}
+          BCCH_USER: ${{ secrets.BCCH_BDE_USER }}
+          BCCH_PASS: ${{ secrets.BCCH_BDE_PASS }}
         run: python scripts/actualizar_imacec.py
       - name: Guardar si hay cambios
         run: |
