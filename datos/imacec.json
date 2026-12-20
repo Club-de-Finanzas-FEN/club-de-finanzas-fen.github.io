@@ -1,22 +1,128 @@
 {
   "indicador": "IMACEC",
-  "actualizado": "2026-12-01",
-  "fuente": "Banco Central de Chile, Imacec octubre 2026",
+  "actualizado": "2026-12-20",
+  "fuente": "Banco Central de Chile, Base de Datos Estadísticos",
   "unidad": "variación anual, %",
-  "nota": "PRUEBA: los valores no mineros de enero a julio de 2026 son ilustrativos.",
   "meses": [
-    {"mes": "2025-10", "imacec": 2.1,  "no_minero": null},
-    {"mes": "2025-11", "imacec": 1.4,  "no_minero": null},
-    {"mes": "2025-12", "imacec": 1.3,  "no_minero": null},
-    {"mes": "2026-01", "imacec": -0.9, "no_minero": 1.2},
-    {"mes": "2026-02", "imacec": -0.2, "no_minero": 1.5},
-    {"mes": "2026-03", "imacec": 0.1,  "no_minero": 2.1},
-    {"mes": "2026-04", "imacec": -1.1, "no_minero": 0.6},
-    {"mes": "2026-05", "imacec": -1.4, "no_minero": 0.4},
-    {"mes": "2026-06", "imacec": 2.3,  "no_minero": 2.6},
-    {"mes": "2026-07", "imacec": -1.9, "no_minero": 0.8},
-    {"mes": "2026-08", "imacec": -1.0, "no_minero": 1.4},
-    {"mes": "2026-09", "imacec": -0.1, "no_minero": 2.0},
-    {"mes": "2026-10", "imacec": -1.7, "no_minero": -1.0}
+    {
+      "mes": "2024-11",
+      "imacec": 2.4,
+      "no_minero": 2.4
+    },
+    {
+      "mes": "2024-12",
+      "imacec": 6.8,
+      "no_minero": 5.8
+    },
+    {
+      "mes": "2025-01",
+      "imacec": 3.3,
+      "no_minero": 3.8
+    },
+    {
+      "mes": "2025-02",
+      "imacec": 0.3,
+      "no_minero": 1.3
+    },
+    {
+      "mes": "2025-03",
+      "imacec": 4.9,
+      "no_minero": 4.9
+    },
+    {
+      "mes": "2025-04",
+      "imacec": 3.9,
+      "no_minero": 2.7
+    },
+    {
+      "mes": "2025-05",
+      "imacec": 3.9,
+      "no_minero": 2.5
+    },
+    {
+      "mes": "2025-06",
+      "imacec": 3.4,
+      "no_minero": 5.0
+    },
+    {
+      "mes": "2025-07",
+      "imacec": 1.6,
+      "no_minero": 2.2
+    },
+    {
+      "mes": "2025-08",
+      "imacec": 0.3,
+      "no_minero": 1.3
+    },
+    {
+      "mes": "2025-09",
+      "imacec": 3.3,
+      "no_minero": 4.3
+    },
+    {
+      "mes": "2025-10",
+      "imacec": 2.1,
+      "no_minero": 2.8
+    },
+    {
+      "mes": "2025-11",
+      "imacec": 1.4,
+      "no_minero": 2.2
+    },
+    {
+      "mes": "2025-12",
+      "imacec": 1.3,
+      "no_minero": 2.6
+    },
+    {
+      "mes": "2026-01",
+      "imacec": -0.9,
+      "no_minero": -0.8
+    },
+    {
+      "mes": "2026-02",
+      "imacec": -0.4,
+      "no_minero": -0.3
+    },
+    {
+      "mes": "2026-03",
+      "imacec": 0.1,
+      "no_minero": 1.3
+    },
+    {
+      "mes": "2026-04",
+      "imacec": -0.8,
+      "no_minero": 1.0
+    },
+    {
+      "mes": "2026-05",
+      "imacec": -1.3,
+      "no_minero": 0.4
+    },
+    {
+      "mes": "2026-06",
+      "imacec": 2.3,
+      "no_minero": 1.6
+    },
+    {
+      "mes": "2026-07",
+      "imacec": -1.9,
+      "no_minero": -0.6
+    },
+    {
+      "mes": "2026-08",
+      "imacec": -1.3,
+      "no_minero": 1.3
+    },
+    {
+      "mes": "2026-09",
+      "imacec": -0.1,
+      "no_minero": 2.1
+    },
+    {
+      "mes": "2026-10",
+      "imacec": -1.7,
+      "no_minero": -1.0
+    }
   ]
 }
