@@ -1,5 +1,5 @@
 """Actualiza datos/imacec.json con las variaciones anuales del Imacec y del
-Imacec no minero, desde la API del Banco Central de Chile (BDE).
+Imacec no minero (calculadas desde los índices), desde la API del Banco Central de Chile (BDE).
 
 Usa los secrets BCCH_BDE_USER y BCCH_BDE_PASS (el workflow los pasa como BCCH_USER y BCCH_PASS). Si un código de serie no está en
 datos/series.json, lo busca por el título entre las series mensuales y,
@@ -62,13 +62,11 @@ def buscar(regla):
             return False
         if any(p in t for p in regla["no_debe_tener"]):
             return False
-        return "12 meses" in t or "anual" in t
+        return "índice" in t or "indice" in t
     hallados = [s for s in infos if cumple(s)]
     if len(hallados) != 1:
-        claves = ("imacec", "actividad econ", "minero")
-        cand = [s for s in infos if any(c in (s.get("spanishTitle") or "").lower() for c in claves)
-                and "expectativa" not in (s.get("spanishTitle") or "").lower()]
-        aviso("No pude elegir una sola serie (%d coincidencias). Candidatas (Imacec, actividad económica o minero en el título):\n" % len(hallados)
+        cand = [s for s in infos if (s.get("seriesId") or "").startswith("F032.IMC.")]
+        aviso("No pude elegir una sola serie (%d coincidencias). Candidatas (series F032.IMC):\n" % len(hallados)
               + "\n".join("%s | %s" % (s.get("seriesId"), s.get("spanishTitle")) for s in cand[:120]))
         sys.exit("Completa el código a mano en datos/series.json")
     aviso("Serie elegida: %s | %s" % (hallados[0]["seriesId"], hallados[0]["spanishTitle"]))
@@ -83,9 +81,19 @@ def traer(codigo, desde):
         if o.get("statusCode") != "OK" or o.get("value") in (None, "", "NaN"):
             continue
         dia, mes, anio = o["indexDateString"].split("-")
-        out["%s-%s" % (anio, mes)] = round(float(o["value"]), 1)
+        out["%s-%s" % (anio, mes)] = float(o["value"])
     if not out:
         sys.exit("La serie %s no trajo datos" % codigo)
+    return out
+
+
+def var_anual(indice):
+    """Variación porcentual contra el mismo mes del año anterior, a un decimal."""
+    out = {}
+    for m, v in indice.items():
+        previo = "%d-%s" % (int(m[:4]) - 1, m[5:])
+        if previo in indice and indice[previo]:
+            out[m] = round((v / indice[previo] - 1) * 100, 1)
     return out
 
 
@@ -101,8 +109,8 @@ def main():
 
     hoy = dt.date.today()
     desde = dt.date(hoy.year - 3, 1, 1)
-    total = traer(reglas["imacec"]["codigo"], desde)
-    nomin = traer(reglas["no_minero"]["codigo"], desde)
+    total = var_anual(traer(reglas["imacec"]["codigo"], desde))
+    nomin = var_anual(traer(reglas["no_minero"]["codigo"], desde))
 
     meses = sorted(total)[-MESES:]
     ultimo = meses[-1]

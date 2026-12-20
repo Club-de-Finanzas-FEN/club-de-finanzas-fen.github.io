@@ -1,7 +1,28 @@
 {
-  "_nota": "Códigos de las series del Banco Central (BDE). Si un código queda vacío, el script lo busca solo por el título y lo anota aquí.",
+  "_nota": "Códigos de las series del Banco Central (BDE). Son índices (serie original, 2018=100); el script calcula la variación anual. Si un código queda vacío, el script lo busca por el título.",
   "imacec": {
-    "imacec":    {"codigo": "", "debe_tener": ["imacec"], "no_debe_tener": ["minero", "desestacionalizad"]},
-    "no_minero": {"codigo": "", "debe_tener": ["imacec", "no minero"], "no_debe_tener": ["desestacionalizad"]}
+    "imacec": {
+      "codigo": "F032.IMC.IND.Z.Z.EP18.Z.Z.0.M",
+      "debe_tener": [
+        "imacec",
+        "2018"
+      ],
+      "no_debe_tener": [
+        "minero",
+        "desestacionalizad",
+        "costo de factores",
+        "tendencia"
+      ]
+    },
+    "no_minero": {
+      "codigo": "F032.IMC.IND.Z.Z.EP18.N03.Z.0.M",
+      "debe_tener": [
+        "imacec no minero",
+        "2018"
+      ],
+      "no_debe_tener": [
+        "desestacionalizad"
+      ]
+    }
   }
 }
