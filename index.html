@@ -553,6 +553,24 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
   .surge{opacity:1;transform:none;}
   html{scroll-behavior:auto;}
 }
+
+/* ─── gráfico del indicador (flash) ─────────────────────── */
+.grafico-flash{margin:0 0 26px;padding:18px 18px 14px;background:var(--pliego);border:1px solid var(--regla);}
+.grafico-flash[hidden]{display:none;}
+.grafico-flash .gf-titulo{margin:0;font-weight:700;color:var(--tinta);font-size:1rem;}
+.grafico-flash .gf-sub{margin:2px 0 12px;font-size:.8rem;color:var(--tenue);}
+.gf-leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;padding:0;list-style:none;font-size:.76rem;color:var(--cuerpo);}
+.gf-leyenda li{display:flex;align-items:center;gap:6px;}
+.gf-leyenda i{display:inline-block;width:14px;height:10px;}
+.gf-leyenda i.linea{height:3px;border-radius:2px;}
+.gf-svg{display:block;width:100%;height:auto;overflow:visible;}
+@media (max-width:640px){.grafico-flash{padding:14px 10px 10px;margin-left:-6px;margin-right:-6px;}.grafico-flash .gf-titulo{font-size:.92rem;}.gf-leyenda{font-size:.72rem;}}
+.gf-svg text{font-family:"DM Mono",ui-monospace,monospace;font-size:10.5px;fill:var(--tenue);}
+.gf-svg .gf-valor{fill:var(--tinta);font-size:10px;}
+.gf-svg .gf-grilla{stroke:var(--regla);stroke-width:1;}
+.gf-svg .gf-cero{stroke:var(--tenue);stroke-width:1;}
+.gf-pie{margin:8px 0 0;font-size:.72rem;color:var(--tenue);line-height:1.5;}
+.gf-aviso{color:#B3261E;font-weight:600;}
 </style>
 
 <noscript><style>.surge{opacity:1;transform:none;}</style></noscript>
@@ -684,6 +702,8 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
           <p class="rotulo">Informes flash</p>
           <p class="conteo"><span id="conteo-flash">2</span> flash</p>
         </div>
+
+        <figure class="grafico-flash" id="grafico-flash" hidden aria-live="polite"></figure>
 
         <div class="flash-lista" id="lista-flash">
 
@@ -1731,10 +1751,111 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     if (vacioFla) { vacioFla.hidden = vivos !== 0; }
   }
 
+
+  /* ── gráfico del indicador elegido (lee datos/<indicador>.json) ── */
+  var figura = document.getElementById("grafico-flash");
+  var NS = "http://www.w3.org/2000/svg";
+  var MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sept","oct","nov","dic"];
+
+  function fmt(v) { return (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1).replace(".", ","); }
+  function el(tag, at, txt) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in at) { n.setAttribute(k, at[k]); }
+    if (txt !== undefined) { n.textContent = txt; }
+    return n;
+  }
+  /* promedio simple de las variaciones anuales del año hasta cada mes */
+  function acumulado(meses, campo, anio) {
+    var suma = 0, n = 0;
+    return meses.map(function (m) {
+      if (m.mes.slice(0, 4) !== anio || m[campo] === null || m[campo] === undefined) { return null; }
+      suma += m[campo]; n++;
+      return suma / n;
+    });
+  }
+
+  function dibujarImacec(d) {
+    var meses = d.meses.slice(-13);
+    var anio  = meses[meses.length - 1].mes.slice(0, 4);
+    var acT = acumulado(meses, "imacec", anio);
+    var acN = acumulado(meses, "no_minero", anio);
+    var todos = [];
+    meses.forEach(function (m, i) { todos.push(m.imacec); if (acT[i] !== null) todos.push(acT[i]); if (acN[i] !== null) todos.push(acN[i]); });
+    var lo = Math.floor(Math.min.apply(null, todos.concat([0])) - 0.35), hi = Math.ceil(Math.max.apply(null, todos.concat([0])) + 0.2);
+    if (hi - lo < 2) { hi = lo + 2; }
+
+    figura.hidden = false;
+    var W = Math.max(330, Math.min(760, figura.clientWidth - 36)), H = W < 500 ? 250 : 290, ml = 26, mr = 30, mt = 18, mb = 40;
+    var iw = W - ml - mr, ih = H - mt - mb, paso = iw / meses.length;
+    function y(v) { return mt + (hi - v) / (hi - lo) * ih; }
+    function x(i) { return ml + paso * (i + 0.5); }
+    var css = getComputedStyle(document.documentElement);
+    var azul = css.getPropertyValue("--azul").trim(), tinta = css.getPropertyValue("--tinta").trim();
+    var rojo = "#C4453B", ambar = "#D08A10";
+
+    var svg = el("svg", {"class": "gf-svg", viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Imacec, variación anual de los últimos 13 meses"});
+    for (var g = lo; g <= hi; g++) {
+      svg.appendChild(el("line", {"class": g === 0 ? "gf-cero" : "gf-grilla", x1: ml, x2: W - mr, y1: y(g), y2: y(g)}));
+      svg.appendChild(el("text", {x: ml - 6, y: y(g) + 4, "text-anchor": "end"}, String(g)));
+    }
+    meses.forEach(function (m, i) {
+      var v = m.imacec, bw = paso * 0.58;
+      svg.appendChild(el("rect", {x: x(i) - bw / 2, y: Math.min(y(v), y(0)), width: bw,
+        height: Math.max(1, Math.abs(y(v) - y(0))), fill: v >= 0 ? azul : rojo, rx: 2}));
+      svg.appendChild(el("text", {"class": "gf-valor", x: x(i), y: v >= 0 ? y(v) - 5 : y(v) + 13, "text-anchor": "middle"}, fmt(v)));
+      var mm = +m.mes.slice(5, 7) - 1, etq = W < 500 ? MESES[mm].slice(0, 3) : MESES[mm];
+      svg.appendChild(el("text", {x: x(i), y: H - mb + 18, "text-anchor": "middle", style: W < 500 ? "font-size:9.5px" : ""}, etq));
+      if (mm === 0 || i === 0) { svg.appendChild(el("text", {x: x(i), y: H - mb + 32, "text-anchor": "middle"}, m.mes.slice(0, 4))); }
+    });
+    [[acT, tinta, ""], [acN, ambar, "5 4"]].forEach(function (s) {
+      var pts = [];
+      s[0].forEach(function (v, i) { if (v !== null) { pts.push(x(i).toFixed(1) + "," + y(v).toFixed(1)); } });
+      if (pts.length < 2) { return; }
+      var at = {points: pts.join(" "), fill: "none", stroke: s[1], "stroke-width": 2.4, "stroke-linejoin": "round"};
+      if (s[2]) { at["stroke-dasharray"] = s[2]; }
+      svg.appendChild(el("polyline", at));
+      s[0].forEach(function (v, i) { if (v !== null) { svg.appendChild(el("circle", {cx: x(i), cy: y(v), r: 3, fill: s[1], stroke: "var(--pliego)", "stroke-width": 1.2})); } });
+      var u = s[0].length - 1;
+      if (s[0][u] !== null) { svg.appendChild(el("text", {"class": "gf-valor", x: x(u) + 7, y: y(s[0][u]) + 4, fill: s[1], style: "fill:" + s[1]}, fmt(s[0][u]))); }
+    });
+
+    var ult = meses[meses.length - 1].mes, mesTxt = MESES[+ult.slice(5, 7) - 1] + " " + ult.slice(0, 4);
+    figura.innerHTML =
+      '<p class="gf-titulo">Imacec: variación anual y promedio acumulado ' + anio + '</p>' +
+      '<p class="gf-sub">' + d.unidad + ', último dato ' + mesTxt + '</p>' +
+      '<ul class="gf-leyenda">' +
+        '<li><i style="background:' + azul + '"></i><i style="background:' + rojo + ';margin-left:-4px"></i>Imacec mensual</li>' +
+        '<li><i class="linea" style="background:' + tinta + '"></i>Promedio acumulado ' + anio + '</li>' +
+        '<li><i class="linea" style="background:' + ambar + '"></i>Promedio acumulado no minero ' + anio + '</li>' +
+      '</ul>';
+    figura.appendChild(svg);
+    var pie = document.createElement("p");
+    pie.className = "gf-pie";
+    pie.innerHTML = 'Promedio simple de las variaciones anuales del año hasta cada mes (cálculo propio). Fuente: ' + d.fuente + '. Actualizado el ' + d.actualizado + '.' +
+      (d.nota ? ' <span class="gf-aviso">' + d.nota + '</span>' : '');
+    figura.appendChild(pie);
+  }
+
+  var GRAFICOS = { imacec: dibujarImacec };
+  var cacheDatos = {};
+
+  function mostrarGrafico(tema) {
+    if (!figura) { return; }
+    var dibujar = GRAFICOS[tema];
+    if (!dibujar) { figura.hidden = true; figura.innerHTML = ""; return; }
+    function pintar(d) { dibujar(d); figura.hidden = false; }
+    if (cacheDatos[tema]) { pintar(cacheDatos[tema]); return; }
+    fetch("datos/" + tema + ".json", {cache: "no-cache"})
+      .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function (d) { cacheDatos[tema] = d; if (chipsFla.some(function (c) { return c.getAttribute("aria-pressed") === "true" && c.getAttribute("data-tema") === tema; })) { pintar(d); } })
+      .catch(function () { figura.hidden = true; });
+  }
   chipsFla.forEach(function (chip) {
     chip.addEventListener("click", function () {
       chipsFla.forEach(function (o) { o.setAttribute("aria-pressed", String(o === chip)); });
       filtrarFlash(chip.getAttribute("data-tema"));
+      mostrarGrafico(chip.getAttribute("data-tema"));
     });
   });
 

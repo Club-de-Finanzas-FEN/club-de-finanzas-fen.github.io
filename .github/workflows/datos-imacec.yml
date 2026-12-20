@@ -1,0 +1,53 @@
+# Actualiza datos/imacec.json desde la API del Banco Central.
+# - Todos los días revisa los últimos meses y guarda solo si hay un dato nuevo o una revisión.
+# - La primera vez (o al correrlo a mano con "Historia completa") baja toda la historia.
+# Correr a mano: pestaña Actions → "Datos Imacec" → Run workflow.
+# En una pull request que cambie el script o este archivo, corre igual y deja
+# los datos en la misma rama de la pull request, para revisarlos antes del merge.
+name: Datos Imacec
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # todos los días, 09:00 en Chile (horario de verano)
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: "Historia completa (volver a bajar todo desde 1986)"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - "scripts/actualizar_datos.py"
+      - ".github/workflows/datos-imacec.yml"
+      - "datos/series.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-flash-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar el Imacec del Banco Central
+        env:
+          BCCH_USER: ${{ secrets.BCCH_BDE_USER }}
+          BCCH_PASS: ${{ secrets.BCCH_BDE_PASS }}
+          COMPLETO: ${{ inputs.completo || 'false' }}
+        run: python scripts/actualizar_datos.py imacec
+      - name: Guardar si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898469+github-actions[bot]@users.noreply.github.com"
+          git add datos/
+          git diff --cached --quiet || git commit -m "Actualiza datos del Imacec"
+          git push

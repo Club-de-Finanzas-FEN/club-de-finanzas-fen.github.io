@@ -1,0 +1,173 @@
+"""Actualiza los archivos de datos/ con series del Banco Central de Chile (API BDE).
+
+Uso:  python scripts/actualizar_datos.py imacec [--completo]
+
+- Primera vez (o con --completo, o con la variable COMPLETO=true): baja toda la
+  historia de cada serie listada en datos/series.json y la empalma por tasas.
+- Después: baja solo los últimos meses de la serie principal de cada columna
+  y los reemplaza en el archivo, así recoge el dato nuevo y las revisiones
+  recientes sin volver a bajar décadas de historia.
+
+Credenciales: variables BCCH_USER y BCCH_PASS (en GitHub, los secrets
+BCCH_BDE_USER y BCCH_BDE_PASS).
+"""
+import datetime as dt
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+API = "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx"
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SERIES = os.path.join(RAIZ, "datos", "series.json")
+MESES_RECIENTES = 36  # ventana de la actualización diaria (incluye 12 meses para la variación anual)
+
+
+def aviso(texto):
+    """Escribe en el registro y, dentro de GitHub Actions, como anotación visible."""
+    print(texto)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::notice::" + texto.replace("\n", "%0A"))
+
+
+class ErrorAPI(Exception):
+    pass
+
+
+def llamar(**params):
+    usuario = os.environ.get("BCCH_USER", "").strip()
+    clave = os.environ.get("BCCH_PASS", "").strip("\r\n")
+    if not usuario or not clave:
+        sys.exit("Faltan los secrets BCCH_BDE_USER y/o BCCH_BDE_PASS en el repositorio")
+    params.update(user=usuario, **{"pass": clave})
+    url = API + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "club-finanzas-datos/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        crudo = r.read()
+        estado, tipo = r.status, r.headers.get("Content-Type")
+    try:
+        texto = crudo.decode("utf-8-sig").strip()
+    except UnicodeDecodeError:
+        texto = crudo.decode("latin-1").strip()
+    try:
+        d = json.loads(texto)
+    except ValueError:
+        muestra = texto[:400].replace(usuario, "***").replace(clave, "***")
+        raise ErrorAPI("la API no devolvió JSON (HTTP %s, %s, %d bytes): %r" % (estado, tipo, len(crudo), muestra))
+    if d.get("Codigo") != 0:
+        raise ErrorAPI("%s %s" % (d.get("Codigo"), d.get("Descripcion")))
+    return d
+
+
+def traer(codigo, desde):
+    """Devuelve {"AAAA-MM": valor} con las observaciones válidas de la serie."""
+    d = llamar(function="GetSeries", timeseries=codigo, firstdate=desde.isoformat())
+    out = {}
+    for o in (d.get("Series") or {}).get("Obs") or []:
+        if o.get("statusCode") != "OK" or o.get("value") in (None, "", "NaN"):
+            continue
+        _dia, mes, anio = o["indexDateString"].split("-")
+        out["%s-%s" % (anio, mes)] = float(o["value"])
+    return out
+
+
+def var_anual(indice):
+    """Variación porcentual contra el mismo mes del año anterior, a un decimal."""
+    out = {}
+    for m, v in indice.items():
+        previo = "%d-%s" % (int(m[:4]) - 1, m[5:])
+        if indice.get(previo):
+            out[m] = round((v / indice[previo] - 1) * 100, 1)
+    return out
+
+
+def columna(codigos, desde, completo):
+    """Variación anual de una columna, empalmando los códigos por orden de prioridad."""
+    valores, tramos = {}, []
+    for i, codigo in enumerate(codigos if completo else codigos[:1]):
+        try:
+            serie = var_anual(traer(codigo, desde))
+        except ErrorAPI as e:
+            if i == 0:
+                sys.exit("No pude bajar la serie principal %s: %s" % (codigo, e))
+            aviso("Salto la serie %s: %s" % (codigo, e))
+            continue
+        nuevos = sorted(m for m in serie if m not in valores)
+        for m in nuevos:
+            valores[m] = serie[m]
+        if nuevos:
+            tramos.append({"codigo": codigo, "desde": nuevos[0], "hasta": nuevos[-1], "meses": len(nuevos)})
+    return valores, tramos
+
+
+def actualizar(nombre, completo_pedido):
+    with open(SERIES, encoding="utf-8") as f:
+        conf = json.load(f)[nombre]
+    ruta = os.path.join(RAIZ, conf["archivo"])
+    previo = None
+    if os.path.exists(ruta):
+        with open(ruta, encoding="utf-8") as f:
+            previo = json.load(f)
+    completo = completo_pedido or not (previo and previo.get("historia_completa"))
+
+    hoy = dt.date.today()
+    if completo:
+        desde = dt.date.fromisoformat(conf["historia_desde"])
+    else:
+        ultimo = previo["meses"][-1]["mes"]
+        a, m = int(ultimo[:4]), int(ultimo[5:7])
+        total = a * 12 + (m - 1) - MESES_RECIENTES
+        desde = dt.date(total // 12, total % 12 + 1, 1)
+
+    cols, empalme = {}, {}
+    for col, codigos in conf["columnas"].items():
+        cols[col], empalme[col] = columna(codigos, desde, completo)
+
+    principal = next(iter(conf["columnas"]))
+    if completo:
+        filas = {}
+    else:
+        filas = {f["mes"]: dict(f) for f in previo["meses"]}
+        empalme = previo.get("empalme", {})
+    for col, valores in cols.items():
+        for mes, v in valores.items():
+            filas.setdefault(mes, {"mes": mes})[col] = v
+    meses = []
+    for mes in sorted(filas):
+        if principal not in filas[mes]:
+            continue
+        fila = {"mes": mes}
+        for col in conf["columnas"]:
+            fila[col] = filas[mes].get(col)
+        meses.append(fila)
+
+    datos = {
+        "indicador": conf["indicador"],
+        "fuente": conf["fuente"],
+        "unidad": conf["unidad"],
+        "historia_completa": True,
+        "actualizado": hoy.isoformat(),
+        "empalme": empalme,
+        "meses": meses,
+    }
+    if previo and previo.get("meses") == meses and previo.get("historia_completa"):
+        aviso("%s: sin datos nuevos (último mes %s)." % (conf["indicador"], meses[-1]["mes"]))
+        return
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    u = meses[-1]
+    aviso("%s %s: %s desde %s hasta %s (%d meses). Último: %s" % (
+        conf["indicador"], "historia completa" if completo else "actualización",
+        "bajé" if completo else "revisé", meses[0]["mes"] if completo else desde.isoformat()[:7],
+        u["mes"], len(meses), ", ".join("%s %s" % (k, v) for k, v in u.items() if k != "mes")))
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        sys.exit("Uso: python scripts/actualizar_datos.py <indicador> [--completo]")
+    completo = "--completo" in sys.argv or os.environ.get("COMPLETO", "").lower() == "true"
+    for nombre in args:
+        actualizar(nombre, completo)

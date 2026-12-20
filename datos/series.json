@@ -1,0 +1,26 @@
+{
+  "_nota": "Qué series del Banco Central (BDE) alimentan cada archivo de datos/. Por columna, los códigos van del más nuevo al más antiguo: la variación anual de cada mes se toma de la primera serie que la tenga, así la historia se empalma por tasas. La actualización diaria solo usa el primer código de cada columna.",
+  "imacec": {
+    "archivo": "datos/imacec.json",
+    "indicador": "IMACEC",
+    "fuente": "Banco Central de Chile, Base de Datos Estadísticos (series empalmadas por tasas)",
+    "unidad": "variación anual, %",
+    "calculo": "var_anual_desde_indice",
+    "historia_desde": "1986-01-01",
+    "columnas": {
+      "imacec": [
+        "F032.IMC.IND.Z.Z.EP18.Z.Z.0.M",
+        "F032.IMC.IND.Z.Z.EP13.Z.Z.0.M",
+        "F032.IMC.IND.Z.Z.EP08.Z.Z.0.M",
+        "F032.IMC.IND.Z.Z.EP03.Z.Z.0.M",
+        "F032.IMC.IND.Z.Z.1996.Z.Z.0.M",
+        "F032.IMC.IND.Z.Z.1986.Z.Z.0.M"
+      ],
+      "no_minero": [
+        "F032.IMC.IND.Z.Z.EP18.N03.Z.0.M",
+        "F032.IMC.IND.Z.Z.EP13.N03.Z.0.M",
+        "F032.IMC.IND.Z.Z.2008.N03.Z.0.M"
+      ]
+    }
+  }
+}
