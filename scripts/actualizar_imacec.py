@@ -28,10 +28,22 @@ def aviso(texto):
 
 
 def llamar(**params):
-    params.update(user=os.environ["BCCH_USER"], **{"pass": os.environ["BCCH_PASS"]})
+    usuario, clave = os.environ.get("BCCH_USER", ""), os.environ.get("BCCH_PASS", "")
+    if not usuario or not clave:
+        sys.exit("Faltan los secrets BCCH_USER y/o BCCH_PASS en el repositorio")
+    params.update(user=usuario, **{"pass": clave})
     url = API + "?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(url, timeout=60) as r:
-        d = json.load(r)
+    req = urllib.request.Request(url, headers={"User-Agent": "club-finanzas-datos/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        crudo = r.read()
+        estado, tipo = r.status, r.headers.get("Content-Type")
+    texto = crudo.decode("utf-8-sig", errors="replace").strip()
+    try:
+        d = json.loads(texto)
+    except ValueError:
+        muestra = texto[:400].replace(usuario, "***").replace(clave, "***")
+        sys.exit("La API no devolvió JSON (función %s, HTTP %s, %s, %d bytes): %r"
+                 % (params.get("function"), estado, tipo, len(crudo), muestra))
     if d.get("Codigo") != 0:
         sys.exit("Error de la API del Banco Central: %s %s" % (d.get("Codigo"), d.get("Descripcion")))
     return d
