@@ -101,11 +101,13 @@ def buscar(conf):
     infos = llamar(function="SearchSeries", frequency="MONTHLY").get("SeriesInfos") or []
     pal = [p.lower() for p in conf.get("buscar", [])]
     pref = conf.get("buscar_prefijo", "")
+    excl = conf.get("buscar_excluir", [])
     cand = [s for s in infos
             if (s.get("seriesId") or "").startswith(pref)
+            and not any(x in (s.get("seriesId") or "") for x in excl)
             and all(p in (s.get("spanishTitle") or "").lower() for p in pal)]
     aviso("Series candidatas para %s (%d):\n" % (conf["indicador"], len(cand))
-          + "\n".join("%s | %s" % (s.get("seriesId"), s.get("spanishTitle")) for s in cand[:150]))
+          + "\n".join("%s | %s" % (s.get("seriesId"), s.get("spanishTitle")) for s in cand[:400]))
 
 
 def columna(spec, desde, completo):
