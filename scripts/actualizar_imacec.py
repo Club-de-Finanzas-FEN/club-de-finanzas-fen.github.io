@@ -38,7 +38,10 @@ def llamar(**params):
     with urllib.request.urlopen(req, timeout=120) as r:
         crudo = r.read()
         estado, tipo = r.status, r.headers.get("Content-Type")
-    texto = crudo.decode("utf-8-sig", errors="replace").strip()
+    try:
+        texto = crudo.decode("utf-8-sig").strip()
+    except UnicodeDecodeError:
+        texto = crudo.decode("latin-1").strip()
     try:
         d = json.loads(texto)
     except ValueError:
@@ -62,9 +65,11 @@ def buscar(regla):
         return "12 meses" in t or "anual" in t
     hallados = [s for s in infos if cumple(s)]
     if len(hallados) != 1:
-        cand = [s for s in infos if "imacec" in (s.get("spanishTitle") or "").lower()]
-        aviso("No pude elegir una sola serie (%d coincidencias). Candidatas con 'Imacec' en el título:\n" % len(hallados)
-              + "\n".join("%s | %s" % (s.get("seriesId"), s.get("spanishTitle")) for s in cand[:60]))
+        claves = ("imacec", "actividad econ", "minero")
+        cand = [s for s in infos if any(c in (s.get("spanishTitle") or "").lower() for c in claves)
+                and "expectativa" not in (s.get("spanishTitle") or "").lower()]
+        aviso("No pude elegir una sola serie (%d coincidencias). Candidatas (Imacec, actividad económica o minero en el título):\n" % len(hallados)
+              + "\n".join("%s | %s" % (s.get("seriesId"), s.get("spanishTitle")) for s in cand[:120]))
         sys.exit("Completa el código a mano en datos/series.json")
     aviso("Serie elegida: %s | %s" % (hallados[0]["seriesId"], hallados[0]["spanishTitle"]))
     return hallados[0]["seriesId"]
