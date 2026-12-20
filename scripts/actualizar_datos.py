@@ -93,7 +93,12 @@ def var_mensual(indice):
     return out
 
 
-MEDIDAS = {"var_anual": var_anual, "var_mensual": var_mensual}
+def directo(tasa):
+    """La serie ya viene como tasa publicada (por ejemplo la variación oficial del INE)."""
+    return {m: round(v, 1) for m, v in tasa.items()}
+
+
+MEDIDAS = {"var_anual": var_anual, "var_mensual": var_mensual, "directo": directo}
 
 
 def buscar(conf):
@@ -114,9 +119,14 @@ def columna(spec, desde, completo):
     """Una columna del archivo, empalmando los códigos por orden de prioridad."""
     if isinstance(spec, list):
         spec = {"codigos": spec}
-    codigos, medida = spec["codigos"], MEDIDAS[spec.get("medida", "var_anual")]
+    codigos, por_defecto = spec["codigos"], spec.get("medida", "var_anual")
     valores, tramos = {}, []
-    for i, codigo in enumerate(codigos if completo else codigos[:1]):
+    for i, entrada in enumerate(codigos if completo else codigos[:1]):
+        # Cada código puede ser un texto o {"codigo": ..., "medida": ...} si se calcula distinto.
+        if isinstance(entrada, dict):
+            codigo, medida = entrada["codigo"], MEDIDAS[entrada.get("medida", por_defecto)]
+        else:
+            codigo, medida = entrada, MEDIDAS[por_defecto]
         try:
             serie = medida(traer(codigo, desde))
         except ErrorAPI as e:
