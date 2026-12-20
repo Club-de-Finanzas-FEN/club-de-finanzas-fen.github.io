@@ -1,19 +1,23 @@
 # Actualiza datos/imacec.json desde la API del Banco Central.
-# El Imacec se publica alrededor del día 1 de cada mes a las 08:30 de Chile;
-# el cron prueba del 1 al 3, dos veces al día, y solo guarda si hay datos nuevos.
-# También se puede correr a mano: pestaña Actions → "Datos Imacec" → Run workflow.
+# - Todos los días revisa los últimos meses y guarda solo si hay un dato nuevo o una revisión.
+# - La primera vez (o al correrlo a mano con "Historia completa") baja toda la historia.
+# Correr a mano: pestaña Actions → "Datos Imacec" → Run workflow.
 # En una pull request que cambie el script o este archivo, corre igual y deja
-# los datos nuevos en la misma rama de la pull request, para revisarlos antes del merge.
+# los datos en la misma rama de la pull request, para revisarlos antes del merge.
 name: Datos Imacec
 
 on:
   schedule:
-    - cron: "0 12 1-3 * *"   # 09:00 en Chile (horario de verano)
-    - cron: "0 16 1-3 * *"   # 13:00 en Chile, por si el primer intento llegó antes
+    - cron: "0 12 * * *"   # todos los días, 09:00 en Chile (horario de verano)
   workflow_dispatch:
+    inputs:
+      completo:
+        description: "Historia completa (volver a bajar todo desde 1986)"
+        type: boolean
+        default: false
   pull_request:
     paths:
-      - "scripts/actualizar_imacec.py"
+      - "scripts/actualizar_datos.py"
       - ".github/workflows/datos-imacec.yml"
       - "datos/series.json"
 
@@ -38,7 +42,8 @@ jobs:
         env:
           BCCH_USER: ${{ secrets.BCCH_BDE_USER }}
           BCCH_PASS: ${{ secrets.BCCH_BDE_PASS }}
-        run: python scripts/actualizar_imacec.py
+          COMPLETO: ${{ inputs.completo || 'false' }}
+        run: python scripts/actualizar_datos.py imacec
       - name: Guardar si hay cambios
         run: |
           git config user.name "github-actions[bot]"
