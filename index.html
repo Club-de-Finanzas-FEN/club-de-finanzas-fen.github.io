@@ -1980,7 +1980,73 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     figura.appendChild(pie);
   }
 
-  var GRAFICOS = { imacec: dibujarImacec, ipc: dibujarIpc, tpm: dibujarTpm };
+  function dibujarEmpleo(d) {
+    var todos = d.meses, n = todos.length, meses = todos.slice(-13);
+    var antes = todos.slice(Math.max(0, n - 25), n - 12);
+    var a12 = meses.map(function (m, i) { return antes[i] ? antes[i].desocupacion : null; });
+    var vals = [];
+    meses.forEach(function (m, i) { vals.push(m.desocupacion); if (a12[i] !== null) { vals.push(a12[i]); } });
+    var lo = Math.floor(Math.min.apply(null, vals) - 0.4), hi = Math.ceil(Math.max.apply(null, vals) + 0.4);
+
+    figura.hidden = false;
+    var W = Math.max(330, Math.min(760, figura.clientWidth - 36)), H = W < 500 ? 250 : 290, ml = 26, mr = 34, mt = 18, mb = 40;
+    var iw = W - ml - mr, ih = H - mt - mb, paso = iw / meses.length;
+    function y(v) { return mt + (hi - v) / (hi - lo) * ih; }
+    function x(i) { return ml + paso * (i + 0.5); }
+    var css = getComputedStyle(document.documentElement);
+    var azul = css.getPropertyValue("--azul").trim(), tenue = css.getPropertyValue("--tenue").trim() || "#8A8F98";
+
+    var svg = el("svg", {"class": "gf-svg", viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Tasa de desocupación de los últimos 13 trimestres móviles y un año antes"});
+    for (var g = lo; g <= hi; g++) {
+      svg.appendChild(el("line", {"class": "gf-grilla", x1: ml, x2: W - mr, y1: y(g), y2: y(g)}));
+      svg.appendChild(el("text", {x: ml - 6, y: y(g) + 4, "text-anchor": "end"}, String(g)));
+    }
+    /* trimestre móvil: se rotula con su último mes, como en el Banco Central */
+    meses.forEach(function (m, i) {
+      var mm = +m.mes.slice(5, 7) - 1, etq = W < 500 ? MESES[mm].slice(0, 3) : MESES[mm];
+      svg.appendChild(el("text", {x: x(i), y: H - mb + 18, "text-anchor": "middle", style: W < 500 ? "font-size:9.5px" : ""}, etq));
+      if (mm === 0 || i === 0) { svg.appendChild(el("text", {x: x(i), y: H - mb + 32, "text-anchor": "middle"}, m.mes.slice(0, 4))); }
+    });
+    [[a12, tenue, "5 4", false], [meses.map(function (m) { return m.desocupacion; }), azul, "", true]].forEach(function (s) {
+      var pts = [];
+      s[0].forEach(function (v, i) { if (v !== null) { pts.push(x(i).toFixed(1) + "," + y(v).toFixed(1)); } });
+      if (pts.length < 2) { return; }
+      var at = {points: pts.join(" "), fill: "none", stroke: s[1], "stroke-width": s[3] ? 2.6 : 2, "stroke-linejoin": "round"};
+      if (s[2]) { at["stroke-dasharray"] = s[2]; }
+      svg.appendChild(el("polyline", at));
+      s[0].forEach(function (v, i) {
+        if (v === null) { return; }
+        svg.appendChild(el("circle", {cx: x(i), cy: y(v), r: s[3] ? 3.2 : 2.4, fill: s[1], stroke: "var(--pliego)", "stroke-width": 1.2}));
+        if (s[3]) { svg.appendChild(el("text", {"class": "gf-valor", x: x(i), y: y(v) - 8, "text-anchor": "middle"}, fmt(v))); }
+      });
+      var u = s[0].length - 1;
+      if (!s[3] && s[0][u] !== null) { svg.appendChild(el("text", {"class": "gf-valor", x: x(u) + 6, y: y(s[0][u]) + 4, style: "fill:" + s[1]}, fmt(s[0][u]))); }
+    });
+
+    var ult = meses[meses.length - 1], mm = +ult.mes.slice(5, 7) - 1;
+    var trimestre = MESES[(mm + 10) % 12] + "-" + MESES[mm] + " " + ult.mes.slice(0, 4);
+    var hace = todos[n - 13], extra = "";
+    if (ult.ocupados && hace && hace.ocupados) {
+      var dif = Math.round(ult.ocupados - hace.ocupados);
+      extra = '. Ocupados: ' + fmt(ult.ocupados_var) + '% en 12 meses (' + (dif >= 0 ? "+" : "\u2212") + Math.abs(dif).toLocaleString("es-CL") + ' mil)';
+    }
+    figura.innerHTML =
+      '<p class="gf-titulo">Tasa de desocupación nacional</p>' +
+      '<p class="gf-sub">' + d.unidad + ', último trimestre ' + trimestre + extra + '</p>' +
+      '<ul class="gf-leyenda">' +
+        '<li><i class="linea" style="background:' + azul + '"></i>Tasa de desocupación</li>' +
+        '<li><i class="linea" style="background:none;border-top:2px dashed ' + tenue + ';height:0"></i>Un año antes</li>' +
+      '</ul>';
+    figura.appendChild(svg);
+    var pie = document.createElement("p");
+    pie.className = "gf-pie";
+    pie.innerHTML = 'Cada punto es un trimestre móvil, rotulado con su último mes (oct = ago-oct). Fuente: ' + d.fuente + '. Actualizado el ' + d.actualizado + '.' +
+      (d.nota ? ' <span class="gf-aviso">' + d.nota + '</span>' : '');
+    figura.appendChild(pie);
+  }
+
+  var GRAFICOS = { imacec: dibujarImacec, ipc: dibujarIpc, tpm: dibujarTpm, empleo: dibujarEmpleo };
   var cacheDatos = {};
 
   function mostrarGrafico(tema) {
