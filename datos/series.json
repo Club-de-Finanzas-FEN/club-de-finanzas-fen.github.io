@@ -78,20 +78,32 @@
     "archivo": "datos/empleo.json",
     "indicador": "Empleo",
     "fuente": "Banco Central de Chile, Base de Datos Estadísticos, con datos del INE",
-    "unidad": "%",
+    "unidad": "trimestres móviles, %",
     "historia_desde": "1986-01-01",
-    "buscar": [],
-    "buscar_prefijo": "F049.",
-    "buscar_excluir": [
-      ".REG",
-      ".R0",
-      ".R1"
-    ],
     "columnas": {
       "desocupacion": {
         "medida": "directo",
-        "codigos": []
+        "codigos": [
+          "F049.DES.TAS.INE9.10.M",
+          "F049.DES.TAS.HIST.10.M",
+          "F049.DES.TAS.INE1.10.M"
+        ]
+      },
+      "ocupados": {
+        "medida": "directo",
+        "codigos": [
+          "F049.OCU.PMT.INE9.01.M"
+        ]
+      },
+      "ocupados_var": {
+        "medida": "var_anual",
+        "codigos": [
+          "F049.OCU.PMT.INE9.01.M",
+          "F049.OCU.PMT.HIST.01.M",
+          "F049.OCU.PMT.INE1.01.M"
+        ]
       }
-    }
+    },
+    "calculo": "Tasa de desocupación nacional publicada por el INE (trimestres móviles, sin desestacionalizar), empalmada con la serie histórica. Ocupados en miles de personas y su variación anual calculada sobre el nivel, por tramos de cada metodología."
   }
 }
