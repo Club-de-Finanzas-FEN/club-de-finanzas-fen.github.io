@@ -73,5 +73,25 @@
     "codigo": "F022.TPM.TIN.D001.NO.Z.D",
     "buscar": [],
     "buscar_prefijo": "F022.TPM"
+  },
+  "empleo": {
+    "archivo": "datos/empleo.json",
+    "indicador": "Empleo",
+    "fuente": "Banco Central de Chile, Base de Datos Estadísticos, con datos del INE",
+    "unidad": "%",
+    "historia_desde": "1986-01-01",
+    "buscar": [],
+    "buscar_prefijo": "F049.",
+    "buscar_excluir": [
+      ".REG",
+      ".R0",
+      ".R1"
+    ],
+    "columnas": {
+      "desocupacion": {
+        "medida": "directo",
+        "codigos": []
+      }
+    }
   }
 }
