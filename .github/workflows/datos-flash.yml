@@ -1,4 +1,4 @@
-# Actualiza los archivos de datos/ (Imacec, IPC) desde la API del Banco Central.
+# Actualiza los archivos de datos/ (Imacec, IPC, TPM) desde la API del Banco Central.
 # - Todos los días revisa los últimos meses y guarda solo si hay un dato nuevo o una revisión.
 # - La primera vez (o al correrlo a mano con "Historia completa") baja toda la historia.
 # Correr a mano: pestaña Actions → "Datos flash" → Run workflow.
@@ -43,7 +43,7 @@ jobs:
           BCCH_USER: ${{ secrets.BCCH_BDE_USER }}
           BCCH_PASS: ${{ secrets.BCCH_BDE_PASS }}
           COMPLETO: ${{ inputs.completo || 'false' }}
-        run: python scripts/actualizar_datos.py imacec ipc
+        run: python scripts/actualizar_datos.py imacec ipc tpm
       - name: Guardar si hay cambios
         if: always()
         run: |

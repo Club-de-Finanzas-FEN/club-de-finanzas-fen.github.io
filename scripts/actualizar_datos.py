@@ -1,9 +1,11 @@
 """Actualiza los archivos de datos/ con series del Banco Central de Chile (API BDE).
 
-Uso:  python scripts/actualizar_datos.py imacec ipc [--completo]
+Uso:  python scripts/actualizar_datos.py imacec ipc tpm [--completo]
 
 - Primera vez (o con --completo, o con la variable COMPLETO=true): baja toda la
   historia de cada serie listada en datos/series.json y la empalma por tasas.
+- Series de tasas diarias (tipo "cambios", como la TPM): guarda solo los días
+  en que la tasa cambia; la actualización diaria revisa los últimos 400 días.
 - Después: baja solo los últimos meses de la serie principal de cada columna
   y los reemplaza en el archivo, así recoge el dato nuevo y las revisiones
   recientes sin volver a bajar décadas de historia.
@@ -60,15 +62,16 @@ def llamar(**params):
     return d
 
 
-def traer(codigo, desde):
-    """Devuelve {"AAAA-MM": valor} con las observaciones válidas de la serie."""
+def traer(codigo, desde, diario=False):
+    """Devuelve {"AAAA-MM": valor} (o {"AAAA-MM-DD": valor} si diario) con las observaciones válidas."""
     d = llamar(function="GetSeries", timeseries=codigo, firstdate=desde.isoformat())
     out = {}
     for o in (d.get("Series") or {}).get("Obs") or []:
         if o.get("statusCode") != "OK" or o.get("value") in (None, "", "NaN"):
             continue
-        _dia, mes, anio = o["indexDateString"].split("-")
-        out["%s-%s" % (anio, mes)] = float(o["value"])
+        dia, mes, anio = o["indexDateString"].split("-")
+        clave = "%s-%s-%s" % (anio, mes, dia) if diario else "%s-%s" % (anio, mes)
+        out[clave] = float(o["value"])
     return out
 
 
@@ -101,9 +104,9 @@ def directo(tasa):
 MEDIDAS = {"var_anual": var_anual, "var_mensual": var_mensual, "directo": directo}
 
 
-def buscar(conf):
-    """Lista las series mensuales que calzan con las palabras de 'buscar', para elegir códigos."""
-    infos = llamar(function="SearchSeries", frequency="MONTHLY").get("SeriesInfos") or []
+def buscar(conf, frecuencia="MONTHLY"):
+    """Lista las series que calzan con las palabras de 'buscar', para elegir códigos."""
+    infos = llamar(function="SearchSeries", frequency=frecuencia).get("SeriesInfos") or []
     pal = [p.lower() for p in conf.get("buscar", [])]
     pref = conf.get("buscar_prefijo", "")
     excl = conf.get("buscar_excluir", [])
@@ -142,9 +145,75 @@ def columna(spec, desde, completo):
     return valores, tramos
 
 
+DIAS_RECIENTES = 400  # ventana de la actualización diaria de las series de tasas
+
+
+def guardar(ruta, datos):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def actualizar_cambios(conf, ruta, previo, completo):
+    """Series diarias que se mueven por decisiones (como la TPM): guarda solo los días en que cambia."""
+    hoy = dt.date.today()
+    if completo:
+        desde = dt.date.fromisoformat(conf["historia_desde"])
+    else:
+        desde = hoy - dt.timedelta(days=DIAS_RECIENTES)
+    try:
+        serie = traer(conf["codigo"], desde, diario=True)
+    except ErrorAPI as e:
+        if conf.get("buscar_prefijo"):
+            buscar(conf, "DAILY")
+        sys.exit("No pude bajar la serie %s: %s" % (conf["codigo"], e))
+    if not serie:
+        sys.exit("La serie %s vino vacía" % conf["codigo"])
+    nuevos = []
+    for fecha in sorted(serie):
+        v = round(serie[fecha], 2)
+        if not nuevos or nuevos[-1]["valor"] != v:
+            nuevos.append({"fecha": fecha, "valor": v})
+    ultimo_dia = max(serie)
+    if completo:
+        cambios = nuevos
+    else:
+        # Conserva la historia anterior a la ventana y reemplaza la ventana con lo recién bajado.
+        corte = nuevos[0]["fecha"]
+        cambios = [c for c in previo["cambios"] if c["fecha"] < corte]
+        for c in nuevos:
+            if not cambios or cambios[-1]["valor"] != c["valor"]:
+                cambios.append(c)
+    datos = {
+        "indicador": conf["indicador"],
+        "fuente": conf["fuente"],
+        "unidad": conf["unidad"],
+        "historia_completa": True,
+        "actualizado": hoy.isoformat(),
+        "codigo": conf["codigo"],
+        "ultimo_dia": ultimo_dia,
+        "cambios": cambios,
+    }
+    if previo and previo.get("cambios") == cambios and previo.get("historia_completa"):
+        aviso("%s: sin cambios (vigente %s desde %s)." % (conf["indicador"], cambios[-1]["valor"], cambios[-1]["fecha"]))
+        return
+    guardar(ruta, datos)
+    aviso("%s %s: %d cambios desde %s. Vigente: %s desde %s (dato al %s)" % (
+        conf["indicador"], "historia completa" if completo else "actualización", len(cambios),
+        cambios[0]["fecha"], cambios[-1]["valor"], cambios[-1]["fecha"], ultimo_dia))
+
+
 def actualizar(nombre, completo_pedido):
     with open(SERIES, encoding="utf-8") as f:
         conf = json.load(f)[nombre]
+    if conf.get("tipo") == "cambios":
+        ruta = os.path.join(RAIZ, conf["archivo"])
+        previo = None
+        if os.path.exists(ruta):
+            with open(ruta, encoding="utf-8") as f:
+                previo = json.load(f)
+        completo = completo_pedido or not (previo and previo.get("historia_completa"))
+        return actualizar_cambios(conf, ruta, previo, completo)
     if not all((c if isinstance(c, list) else c["codigos"]) for c in conf["columnas"].values()):
         buscar(conf)
         sys.exit("%s: faltan códigos en datos/series.json (ver candidatas arriba)" % conf["indicador"])
