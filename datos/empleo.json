@@ -1,0 +1,2987 @@
+{
+ "indicador": "Empleo",
+ "fuente": "Banco Central de Chile, Base de Datos Estadísticos, con datos del INE",
+ "unidad": "trimestres móviles, %",
+ "historia_completa": true,
+ "actualizado": "2026-12-21",
+ "empalme": {
+  "desocupacion": [
+   {
+    "codigo": "F049.DES.TAS.INE9.10.M",
+    "desde": "2010-03",
+    "hasta": "2026-10",
+    "meses": 200
+   },
+   {
+    "codigo": "F049.DES.TAS.HIST.10.M",
+    "desde": "1986-02",
+    "hasta": "2010-02",
+    "meses": 289
+   }
+  ],
+  "ocupados": [
+   {
+    "codigo": "F049.OCU.PMT.INE9.01.M",
+    "desde": "2010-03",
+    "hasta": "2026-10",
+    "meses": 200
+   }
+  ],
+  "ocupados_var": [
+   {
+    "codigo": "F049.OCU.PMT.INE9.01.M",
+    "desde": "2011-03",
+    "hasta": "2026-10",
+    "meses": 188
+   },
+   {
+    "codigo": "F049.OCU.PMT.HIST.01.M",
+    "desde": "1988-02",
+    "hasta": "2011-02",
+    "meses": 277
+   },
+   {
+    "codigo": "F049.OCU.PMT.INE1.01.M",
+    "desde": "1987-02",
+    "hasta": "1988-01",
+    "meses": 12
+   }
+  ]
+ },
+ "meses": [
+  {
+   "mes": "1986-02",
+   "desocupacion": 13.5,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-03",
+   "desocupacion": 13.4,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-04",
+   "desocupacion": 12.7,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-05",
+   "desocupacion": 12.5,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-06",
+   "desocupacion": 12.6,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-07",
+   "desocupacion": 12.4,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-08",
+   "desocupacion": 12.2,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-09",
+   "desocupacion": 12.1,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-10",
+   "desocupacion": 11.8,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-11",
+   "desocupacion": 11.4,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1986-12",
+   "desocupacion": 10.4,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1987-01",
+   "desocupacion": 10.1,
+   "ocupados": null,
+   "ocupados_var": null
+  },
+  {
+   "mes": "1987-02",
+   "desocupacion": 10.2,
+   "ocupados": null,
+   "ocupados_var": 4.8
+  },
+  {
+   "mes": "1987-03",
+   "desocupacion": 10.6,
+   "ocupados": null,
+   "ocupados_var": 4.8
+  },
+  {
+   "mes": "1987-04",
+   "desocupacion": 10.8,
+   "ocupados": null,
+   "ocupados_var": 4.2
+  },
+  {
+   "mes": "1987-05",
+   "desocupacion": 11.3,
+   "ocupados": null,
+   "ocupados_var": 4.9
+  },
+  {
+   "mes": "1987-06",
+   "desocupacion": 11.9,
+   "ocupados": null,
+   "ocupados_var": 4.3
+  },
+  {
+   "mes": "1987-07",
+   "desocupacion": 12.2,
+   "ocupados": null,
+   "ocupados_var": 3.4
+  },
+  {
+   "mes": "1987-08",
+   "desocupacion": 12.0,
+   "ocupados": null,
+   "ocupados_var": 2.8
+  },
+  {
+   "mes": "1987-09",
+   "desocupacion": 11.7,
+   "ocupados": null,
+   "ocupados_var": 2.6
+  },
+  {
+   "mes": "1987-10",
+   "desocupacion": 11.3,
+   "ocupados": null,
+   "ocupados_var": 2.7
+  },
+  {
+   "mes": "1987-11",
+   "desocupacion": 10.1,
+   "ocupados": null,
+   "ocupados_var": 3.5
+  },
+  {
+   "mes": "1987-12",
+   "desocupacion": 9.6,
+   "ocupados": null,
+   "ocupados_var": 3.6
+  },
+  {
+   "mes": "1988-01",
+   "desocupacion": 9.3,
+   "ocupados": null,
+   "ocupados_var": 3.8
+  },
+  {
+   "mes": "1988-02",
+   "desocupacion": 9.9,
+   "ocupados": null,
+   "ocupados_var": -19.7
+  },
+  {
+   "mes": "1988-03",
+   "desocupacion": 10.0,
+   "ocupados": null,
+   "ocupados_var": -14.8
+  },
+  {
+   "mes": "1988-04",
+   "desocupacion": 10.2,
+   "ocupados": null,
+   "ocupados_var": 8.5
+  },
+  {
+   "mes": "1988-05",
+   "desocupacion": 10.3,
+   "ocupados": null,
+   "ocupados_var": -8.3
+  },
+  {
+   "mes": "1988-06",
+   "desocupacion": 10.7,
+   "ocupados": null,
+   "ocupados_var": 16.5
+  },
+  {
+   "mes": "1988-07",
+   "desocupacion": 10.7,
+   "ocupados": null,
+   "ocupados_var": 74.8
+  },
+  {
+   "mes": "1988-08",
+   "desocupacion": 10.6,
+   "ocupados": null,
+   "ocupados_var": 130.8
+  },
+  {
+   "mes": "1988-09",
+   "desocupacion": 10.3,
+   "ocupados": null,
+   "ocupados_var": 172.3
+  },
+  {
+   "mes": "1988-10",
+   "desocupacion": 9.6,
+   "ocupados": null,
+   "ocupados_var": 179.0
+  },
+  {
+   "mes": "1988-11",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": 109.0
+  },
+  {
+   "mes": "1988-12",
+   "desocupacion": 8.0,
+   "ocupados": null,
+   "ocupados_var": 98.1
+  },
+  {
+   "mes": "1989-01",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": 86.8
+  },
+  {
+   "mes": "1989-02",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": 86.2
+  },
+  {
+   "mes": "1989-03",
+   "desocupacion": 7.9,
+   "ocupados": null,
+   "ocupados_var": 71.7
+  },
+  {
+   "mes": "1989-04",
+   "desocupacion": 8.0,
+   "ocupados": null,
+   "ocupados_var": 41.4
+  },
+  {
+   "mes": "1989-05",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": 34.8
+  },
+  {
+   "mes": "1989-06",
+   "desocupacion": 8.6,
+   "ocupados": null,
+   "ocupados_var": 16.0
+  },
+  {
+   "mes": "1989-07",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -4.8
+  },
+  {
+   "mes": "1989-08",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -16.8
+  },
+  {
+   "mes": "1989-09",
+   "desocupacion": 8.1,
+   "ocupados": null,
+   "ocupados_var": -25.7
+  },
+  {
+   "mes": "1989-10",
+   "desocupacion": 8.1,
+   "ocupados": null,
+   "ocupados_var": -35.9
+  },
+  {
+   "mes": "1989-11",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": -42.3
+  },
+  {
+   "mes": "1989-12",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": -41.5
+  },
+  {
+   "mes": "1990-01",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": -35.7
+  },
+  {
+   "mes": "1990-02",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": -37.6
+  },
+  {
+   "mes": "1990-03",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": -45.6
+  },
+  {
+   "mes": "1990-04",
+   "desocupacion": 7.4,
+   "ocupados": null,
+   "ocupados_var": -50.9
+  },
+  {
+   "mes": "1990-05",
+   "desocupacion": 7.8,
+   "ocupados": null,
+   "ocupados_var": -58.7
+  },
+  {
+   "mes": "1990-06",
+   "desocupacion": 8.2,
+   "ocupados": null,
+   "ocupados_var": -57.6
+  },
+  {
+   "mes": "1990-07",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": -64.8
+  },
+  {
+   "mes": "1990-08",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": -68.0
+  },
+  {
+   "mes": "1990-09",
+   "desocupacion": 8.3,
+   "ocupados": null,
+   "ocupados_var": -74.4
+  },
+  {
+   "mes": "1990-10",
+   "desocupacion": 8.2,
+   "ocupados": null,
+   "ocupados_var": -74.5
+  },
+  {
+   "mes": "1990-11",
+   "desocupacion": 8.0,
+   "ocupados": null,
+   "ocupados_var": -75.7
+  },
+  {
+   "mes": "1990-12",
+   "desocupacion": 7.4,
+   "ocupados": null,
+   "ocupados_var": -66.5
+  },
+  {
+   "mes": "1991-01",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": -83.9
+  },
+  {
+   "mes": "1991-02",
+   "desocupacion": 7.4,
+   "ocupados": null,
+   "ocupados_var": -80.4
+  },
+  {
+   "mes": "1991-03",
+   "desocupacion": 7.9,
+   "ocupados": null,
+   "ocupados_var": -64.7
+  },
+  {
+   "mes": "1991-04",
+   "desocupacion": 7.9,
+   "ocupados": null,
+   "ocupados_var": -61.4
+  },
+  {
+   "mes": "1991-05",
+   "desocupacion": 8.1,
+   "ocupados": null,
+   "ocupados_var": -66.4
+  },
+  {
+   "mes": "1991-06",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -78.7
+  },
+  {
+   "mes": "1991-07",
+   "desocupacion": 9.1,
+   "ocupados": null,
+   "ocupados_var": -60.5
+  },
+  {
+   "mes": "1991-08",
+   "desocupacion": 9.2,
+   "ocupados": null,
+   "ocupados_var": -8.4
+  },
+  {
+   "mes": "1991-09",
+   "desocupacion": 9.3,
+   "ocupados": null,
+   "ocupados_var": 38.9
+  },
+  {
+   "mes": "1991-10",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": 75.1
+  },
+  {
+   "mes": "1991-11",
+   "desocupacion": 8.1,
+   "ocupados": null,
+   "ocupados_var": 123.6
+  },
+  {
+   "mes": "1991-12",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": 67.0
+  },
+  {
+   "mes": "1992-01",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": 322.2
+  },
+  {
+   "mes": "1992-02",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": 278.0
+  },
+  {
+   "mes": "1992-03",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": 141.0
+  },
+  {
+   "mes": "1992-04",
+   "desocupacion": 6.4,
+   "ocupados": null,
+   "ocupados_var": 213.2
+  },
+  {
+   "mes": "1992-05",
+   "desocupacion": 6.4,
+   "ocupados": null,
+   "ocupados_var": 453.0
+  },
+  {
+   "mes": "1992-06",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": 860.5
+  },
+  {
+   "mes": "1992-07",
+   "desocupacion": 6.9,
+   "ocupados": null,
+   "ocupados_var": 513.5
+  },
+  {
+   "mes": "1992-08",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": 202.9
+  },
+  {
+   "mes": "1992-09",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": 143.8
+  },
+  {
+   "mes": "1992-10",
+   "desocupacion": 6.9,
+   "ocupados": null,
+   "ocupados_var": 131.4
+  },
+  {
+   "mes": "1992-11",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": 117.3
+  },
+  {
+   "mes": "1992-12",
+   "desocupacion": 6.2,
+   "ocupados": null,
+   "ocupados_var": 129.4
+  },
+  {
+   "mes": "1993-01",
+   "desocupacion": 6.2,
+   "ocupados": null,
+   "ocupados_var": 68.4
+  },
+  {
+   "mes": "1993-02",
+   "desocupacion": 6.2,
+   "ocupados": null,
+   "ocupados_var": 55.8
+  },
+  {
+   "mes": "1993-03",
+   "desocupacion": 6.3,
+   "ocupados": null,
+   "ocupados_var": 67.5
+  },
+  {
+   "mes": "1993-04",
+   "desocupacion": 6.3,
+   "ocupados": null,
+   "ocupados_var": 44.6
+  },
+  {
+   "mes": "1993-05",
+   "desocupacion": 6.4,
+   "ocupados": null,
+   "ocupados_var": 17.3
+  },
+  {
+   "mes": "1993-06",
+   "desocupacion": 6.5,
+   "ocupados": null,
+   "ocupados_var": 8.4
+  },
+  {
+   "mes": "1993-07",
+   "desocupacion": 6.7,
+   "ocupados": null,
+   "ocupados_var": 31.8
+  },
+  {
+   "mes": "1993-08",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": 41.0
+  },
+  {
+   "mes": "1993-09",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": 54.5
+  },
+  {
+   "mes": "1993-10",
+   "desocupacion": 6.7,
+   "ocupados": null,
+   "ocupados_var": 32.2
+  },
+  {
+   "mes": "1993-11",
+   "desocupacion": 6.3,
+   "ocupados": null,
+   "ocupados_var": 16.9
+  },
+  {
+   "mes": "1993-12",
+   "desocupacion": 6.4,
+   "ocupados": null,
+   "ocupados_var": -10.8
+  },
+  {
+   "mes": "1994-01",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": -20.7
+  },
+  {
+   "mes": "1994-02",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": -28.1
+  },
+  {
+   "mes": "1994-03",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": -38.9
+  },
+  {
+   "mes": "1994-04",
+   "desocupacion": 7.2,
+   "ocupados": null,
+   "ocupados_var": -49.6
+  },
+  {
+   "mes": "1994-05",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": -58.2
+  },
+  {
+   "mes": "1994-06",
+   "desocupacion": 8.0,
+   "ocupados": null,
+   "ocupados_var": -71.8
+  },
+  {
+   "mes": "1994-07",
+   "desocupacion": 8.3,
+   "ocupados": null,
+   "ocupados_var": -95.8
+  },
+  {
+   "mes": "1994-08",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -108.5
+  },
+  {
+   "mes": "1994-09",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": -121.4
+  },
+  {
+   "mes": "1994-10",
+   "desocupacion": 8.6,
+   "ocupados": null,
+   "ocupados_var": -119.3
+  },
+  {
+   "mes": "1994-11",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -116.3
+  },
+  {
+   "mes": "1994-12",
+   "desocupacion": 7.8,
+   "ocupados": null,
+   "ocupados_var": -94.5
+  },
+  {
+   "mes": "1995-01",
+   "desocupacion": 7.5,
+   "ocupados": null,
+   "ocupados_var": -85.6
+  },
+  {
+   "mes": "1995-02",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": -78.9
+  },
+  {
+   "mes": "1995-03",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": -85.2
+  },
+  {
+   "mes": "1995-04",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": -74.4
+  },
+  {
+   "mes": "1995-05",
+   "desocupacion": 7.5,
+   "ocupados": null,
+   "ocupados_var": -76.8
+  },
+  {
+   "mes": "1995-06",
+   "desocupacion": 7.7,
+   "ocupados": null,
+   "ocupados_var": -36.7
+  },
+  {
+   "mes": "1995-07",
+   "desocupacion": 7.9,
+   "ocupados": null,
+   "ocupados_var": 327.1
+  },
+  {
+   "mes": "1995-08",
+   "desocupacion": 7.9,
+   "ocupados": null,
+   "ocupados_var": -309.6
+  },
+  {
+   "mes": "1995-09",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": -247.1
+  },
+  {
+   "mes": "1995-10",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": -249.2
+  },
+  {
+   "mes": "1995-11",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": -356.5
+  },
+  {
+   "mes": "1995-12",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": 282.4
+  },
+  {
+   "mes": "1996-01",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": 78.0
+  },
+  {
+   "mes": "1996-02",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": -53.9
+  },
+  {
+   "mes": "1996-03",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": 127.1
+  },
+  {
+   "mes": "1996-04",
+   "desocupacion": 6.1,
+   "ocupados": null,
+   "ocupados_var": -0.2
+  },
+  {
+   "mes": "1996-05",
+   "desocupacion": 6.3,
+   "ocupados": null,
+   "ocupados_var": 268.6
+  },
+  {
+   "mes": "1996-06",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": 154.0
+  },
+  {
+   "mes": "1996-07",
+   "desocupacion": 7.1,
+   "ocupados": null,
+   "ocupados_var": 61.1
+  },
+  {
+   "mes": "1996-08",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": 2.6
+  },
+  {
+   "mes": "1996-09",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": -63.1
+  },
+  {
+   "mes": "1996-10",
+   "desocupacion": 6.2,
+   "ocupados": null,
+   "ocupados_var": -22.0
+  },
+  {
+   "mes": "1996-11",
+   "desocupacion": 5.9,
+   "ocupados": null,
+   "ocupados_var": -39.0
+  },
+  {
+   "mes": "1996-12",
+   "desocupacion": 5.4,
+   "ocupados": null,
+   "ocupados_var": 138.2
+  },
+  {
+   "mes": "1997-01",
+   "desocupacion": 5.4,
+   "ocupados": null,
+   "ocupados_var": 75.5
+  },
+  {
+   "mes": "1997-02",
+   "desocupacion": 5.4,
+   "ocupados": null,
+   "ocupados_var": 405.2
+  },
+  {
+   "mes": "1997-03",
+   "desocupacion": 5.8,
+   "ocupados": null,
+   "ocupados_var": -7.7
+  },
+  {
+   "mes": "1997-04",
+   "desocupacion": 6.0,
+   "ocupados": null,
+   "ocupados_var": 157.6
+  },
+  {
+   "mes": "1997-05",
+   "desocupacion": 6.3,
+   "ocupados": null,
+   "ocupados_var": -33.1
+  },
+  {
+   "mes": "1997-06",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": -57.8
+  },
+  {
+   "mes": "1997-07",
+   "desocupacion": 6.7,
+   "ocupados": null,
+   "ocupados_var": 30.8
+  },
+  {
+   "mes": "1997-08",
+   "desocupacion": 6.7,
+   "ocupados": null,
+   "ocupados_var": 215.8
+  },
+  {
+   "mes": "1997-09",
+   "desocupacion": 6.7,
+   "ocupados": null,
+   "ocupados_var": 391.6
+  },
+  {
+   "mes": "1997-10",
+   "desocupacion": 6.4,
+   "ocupados": null,
+   "ocupados_var": 102.7
+  },
+  {
+   "mes": "1997-11",
+   "desocupacion": 6.0,
+   "ocupados": null,
+   "ocupados_var": 29.0
+  },
+  {
+   "mes": "1997-12",
+   "desocupacion": 5.3,
+   "ocupados": null,
+   "ocupados_var": -35.9
+  },
+  {
+   "mes": "1998-01",
+   "desocupacion": 5.2,
+   "ocupados": null,
+   "ocupados_var": -2.1
+  },
+  {
+   "mes": "1998-02",
+   "desocupacion": 5.1,
+   "ocupados": null,
+   "ocupados_var": -12.9
+  },
+  {
+   "mes": "1998-03",
+   "desocupacion": 5.3,
+   "ocupados": null,
+   "ocupados_var": 147.0
+  },
+  {
+   "mes": "1998-04",
+   "desocupacion": 5.3,
+   "ocupados": null,
+   "ocupados_var": 36.9
+  },
+  {
+   "mes": "1998-05",
+   "desocupacion": 5.7,
+   "ocupados": null,
+   "ocupados_var": 127.6
+  },
+  {
+   "mes": "1998-06",
+   "desocupacion": 6.1,
+   "ocupados": null,
+   "ocupados_var": 190.5
+  },
+  {
+   "mes": "1998-07",
+   "desocupacion": 6.5,
+   "ocupados": null,
+   "ocupados_var": -11.8
+  },
+  {
+   "mes": "1998-08",
+   "desocupacion": 6.9,
+   "ocupados": null,
+   "ocupados_var": -62.0
+  },
+  {
+   "mes": "1998-09",
+   "desocupacion": 6.9,
+   "ocupados": null,
+   "ocupados_var": -66.3
+  },
+  {
+   "mes": "1998-10",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": -34.3
+  },
+  {
+   "mes": "1998-11",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": 12.7
+  },
+  {
+   "mes": "1998-12",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": 5.4
+  },
+  {
+   "mes": "1999-01",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": -47.8
+  },
+  {
+   "mes": "1999-02",
+   "desocupacion": 7.7,
+   "ocupados": null,
+   "ocupados_var": -70.0
+  },
+  {
+   "mes": "1999-03",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -116.3
+  },
+  {
+   "mes": "1999-04",
+   "desocupacion": 8.9,
+   "ocupados": null,
+   "ocupados_var": -130.2
+  },
+  {
+   "mes": "1999-05",
+   "desocupacion": 10.1,
+   "ocupados": null,
+   "ocupados_var": -164.7
+  },
+  {
+   "mes": "1999-06",
+   "desocupacion": 11.1,
+   "ocupados": null,
+   "ocupados_var": -198.1
+  },
+  {
+   "mes": "1999-07",
+   "desocupacion": 11.5,
+   "ocupados": null,
+   "ocupados_var": -229.5
+  },
+  {
+   "mes": "1999-08",
+   "desocupacion": 11.9,
+   "ocupados": null,
+   "ocupados_var": -294.1
+  },
+  {
+   "mes": "1999-09",
+   "desocupacion": 11.8,
+   "ocupados": null,
+   "ocupados_var": -300.1
+  },
+  {
+   "mes": "1999-10",
+   "desocupacion": 11.4,
+   "ocupados": null,
+   "ocupados_var": -211.6
+  },
+  {
+   "mes": "1999-11",
+   "desocupacion": 10.4,
+   "ocupados": null,
+   "ocupados_var": -137.6
+  },
+  {
+   "mes": "1999-12",
+   "desocupacion": 9.3,
+   "ocupados": null,
+   "ocupados_var": -82.7
+  },
+  {
+   "mes": "2000-01",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": 13.2
+  },
+  {
+   "mes": "2000-02",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": 256.6
+  },
+  {
+   "mes": "2000-03",
+   "desocupacion": 8.6,
+   "ocupados": null,
+   "ocupados_var": -569.4
+  },
+  {
+   "mes": "2000-04",
+   "desocupacion": 8.9,
+   "ocupados": null,
+   "ocupados_var": -307.7
+  },
+  {
+   "mes": "2000-05",
+   "desocupacion": 9.3,
+   "ocupados": null,
+   "ocupados_var": -256.2
+  },
+  {
+   "mes": "2000-06",
+   "desocupacion": 9.9,
+   "ocupados": null,
+   "ocupados_var": -218.2
+  },
+  {
+   "mes": "2000-07",
+   "desocupacion": 10.7,
+   "ocupados": null,
+   "ocupados_var": -200.5
+  },
+  {
+   "mes": "2000-08",
+   "desocupacion": 11.1,
+   "ocupados": null,
+   "ocupados_var": -175.0
+  },
+  {
+   "mes": "2000-09",
+   "desocupacion": 11.3,
+   "ocupados": null,
+   "ocupados_var": -162.3
+  },
+  {
+   "mes": "2000-10",
+   "desocupacion": 10.6,
+   "ocupados": null,
+   "ocupados_var": -184.7
+  },
+  {
+   "mes": "2000-11",
+   "desocupacion": 10.0,
+   "ocupados": null,
+   "ocupados_var": -144.5
+  },
+  {
+   "mes": "2000-12",
+   "desocupacion": 8.9,
+   "ocupados": null,
+   "ocupados_var": 21.2
+  },
+  {
+   "mes": "2001-01",
+   "desocupacion": 9.0,
+   "ocupados": null,
+   "ocupados_var": -131.8
+  },
+  {
+   "mes": "2001-02",
+   "desocupacion": 9.0,
+   "ocupados": null,
+   "ocupados_var": -142.0
+  },
+  {
+   "mes": "2001-03",
+   "desocupacion": 9.5,
+   "ocupados": null,
+   "ocupados_var": -159.8
+  },
+  {
+   "mes": "2001-04",
+   "desocupacion": 9.7,
+   "ocupados": null,
+   "ocupados_var": -126.7
+  },
+  {
+   "mes": "2001-05",
+   "desocupacion": 10.3,
+   "ocupados": null,
+   "ocupados_var": -135.7
+  },
+  {
+   "mes": "2001-06",
+   "desocupacion": 10.4,
+   "ocupados": null,
+   "ocupados_var": -91.4
+  },
+  {
+   "mes": "2001-07",
+   "desocupacion": 10.5,
+   "ocupados": null,
+   "ocupados_var": -50.9
+  },
+  {
+   "mes": "2001-08",
+   "desocupacion": 10.5,
+   "ocupados": null,
+   "ocupados_var": 13.6
+  },
+  {
+   "mes": "2001-09",
+   "desocupacion": 10.9,
+   "ocupados": null,
+   "ocupados_var": 34.7
+  },
+  {
+   "mes": "2001-10",
+   "desocupacion": 10.4,
+   "ocupados": null,
+   "ocupados_var": 20.5
+  },
+  {
+   "mes": "2001-11",
+   "desocupacion": 9.6,
+   "ocupados": null,
+   "ocupados_var": 767.9
+  },
+  {
+   "mes": "2001-12",
+   "desocupacion": 8.6,
+   "ocupados": null,
+   "ocupados_var": 648.9
+  },
+  {
+   "mes": "2002-01",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": -906.3
+  },
+  {
+   "mes": "2002-02",
+   "desocupacion": 9.1,
+   "ocupados": null,
+   "ocupados_var": -428.0
+  },
+  {
+   "mes": "2002-03",
+   "desocupacion": 9.6,
+   "ocupados": null,
+   "ocupados_var": -357.1
+  },
+  {
+   "mes": "2002-04",
+   "desocupacion": 9.6,
+   "ocupados": null,
+   "ocupados_var": -774.4
+  },
+  {
+   "mes": "2002-05",
+   "desocupacion": 9.9,
+   "ocupados": null,
+   "ocupados_var": -347.8
+  },
+  {
+   "mes": "2002-06",
+   "desocupacion": 10.3,
+   "ocupados": null,
+   "ocupados_var": 485.2
+  },
+  {
+   "mes": "2002-07",
+   "desocupacion": 10.3,
+   "ocupados": null,
+   "ocupados_var": 18.4
+  },
+  {
+   "mes": "2002-08",
+   "desocupacion": 10.5,
+   "ocupados": null,
+   "ocupados_var": -69.8
+  },
+  {
+   "mes": "2002-09",
+   "desocupacion": 10.6,
+   "ocupados": null,
+   "ocupados_var": -53.1
+  },
+  {
+   "mes": "2002-10",
+   "desocupacion": 10.5,
+   "ocupados": null,
+   "ocupados_var": -45.4
+  },
+  {
+   "mes": "2002-11",
+   "desocupacion": 9.7,
+   "ocupados": null,
+   "ocupados_var": -59.8
+  },
+  {
+   "mes": "2002-12",
+   "desocupacion": 8.7,
+   "ocupados": null,
+   "ocupados_var": -34.8
+  },
+  {
+   "mes": "2003-01",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": -24.0
+  },
+  {
+   "mes": "2003-02",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": 37.5
+  },
+  {
+   "mes": "2003-03",
+   "desocupacion": 9.2,
+   "ocupados": null,
+   "ocupados_var": 31.4
+  },
+  {
+   "mes": "2003-04",
+   "desocupacion": 9.6,
+   "ocupados": null,
+   "ocupados_var": 38.4
+  },
+  {
+   "mes": "2003-05",
+   "desocupacion": 9.8,
+   "ocupados": null,
+   "ocupados_var": 84.6
+  },
+  {
+   "mes": "2003-06",
+   "desocupacion": 10.1,
+   "ocupados": null,
+   "ocupados_var": 167.4
+  },
+  {
+   "mes": "2003-07",
+   "desocupacion": 10.1,
+   "ocupados": null,
+   "ocupados_var": 159.6
+  },
+  {
+   "mes": "2003-08",
+   "desocupacion": 10.4,
+   "ocupados": null,
+   "ocupados_var": 431.5
+  },
+  {
+   "mes": "2003-09",
+   "desocupacion": 10.4,
+   "ocupados": null,
+   "ocupados_var": 222.7
+  },
+  {
+   "mes": "2003-10",
+   "desocupacion": 9.9,
+   "ocupados": null,
+   "ocupados_var": 176.4
+  },
+  {
+   "mes": "2003-11",
+   "desocupacion": 9.1,
+   "ocupados": null,
+   "ocupados_var": 175.5
+  },
+  {
+   "mes": "2003-12",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": 110.8
+  },
+  {
+   "mes": "2004-01",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": 57.8
+  },
+  {
+   "mes": "2004-02",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -12.1
+  },
+  {
+   "mes": "2004-03",
+   "desocupacion": 9.2,
+   "ocupados": null,
+   "ocupados_var": -43.3
+  },
+  {
+   "mes": "2004-04",
+   "desocupacion": 9.9,
+   "ocupados": null,
+   "ocupados_var": -47.4
+  },
+  {
+   "mes": "2004-05",
+   "desocupacion": 10.7,
+   "ocupados": null,
+   "ocupados_var": -75.2
+  },
+  {
+   "mes": "2004-06",
+   "desocupacion": 10.9,
+   "ocupados": null,
+   "ocupados_var": -67.8
+  },
+  {
+   "mes": "2004-07",
+   "desocupacion": 11.0,
+   "ocupados": null,
+   "ocupados_var": -67.2
+  },
+  {
+   "mes": "2004-08",
+   "desocupacion": 11.2,
+   "ocupados": null,
+   "ocupados_var": -42.8
+  },
+  {
+   "mes": "2004-09",
+   "desocupacion": 11.1,
+   "ocupados": null,
+   "ocupados_var": -17.3
+  },
+  {
+   "mes": "2004-10",
+   "desocupacion": 10.8,
+   "ocupados": null,
+   "ocupados_var": 7.6
+  },
+  {
+   "mes": "2004-11",
+   "desocupacion": 9.7,
+   "ocupados": null,
+   "ocupados_var": 5.0
+  },
+  {
+   "mes": "2004-12",
+   "desocupacion": 8.9,
+   "ocupados": null,
+   "ocupados_var": 20.3
+  },
+  {
+   "mes": "2005-01",
+   "desocupacion": 8.6,
+   "ocupados": null,
+   "ocupados_var": 31.4
+  },
+  {
+   "mes": "2005-02",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": 39.7
+  },
+  {
+   "mes": "2005-03",
+   "desocupacion": 9.1,
+   "ocupados": null,
+   "ocupados_var": 90.0
+  },
+  {
+   "mes": "2005-04",
+   "desocupacion": 9.4,
+   "ocupados": null,
+   "ocupados_var": 110.1
+  },
+  {
+   "mes": "2005-05",
+   "desocupacion": 9.6,
+   "ocupados": null,
+   "ocupados_var": 305.5
+  },
+  {
+   "mes": "2005-06",
+   "desocupacion": 10.1,
+   "ocupados": null,
+   "ocupados_var": 219.9
+  },
+  {
+   "mes": "2005-07",
+   "desocupacion": 10.0,
+   "ocupados": null,
+   "ocupados_var": 295.0
+  },
+  {
+   "mes": "2005-08",
+   "desocupacion": 10.1,
+   "ocupados": null,
+   "ocupados_var": 123.1
+  },
+  {
+   "mes": "2005-09",
+   "desocupacion": 9.8,
+   "ocupados": null,
+   "ocupados_var": 61.4
+  },
+  {
+   "mes": "2005-10",
+   "desocupacion": 9.4,
+   "ocupados": null,
+   "ocupados_var": -5.6
+  },
+  {
+   "mes": "2005-11",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": -35.2
+  },
+  {
+   "mes": "2005-12",
+   "desocupacion": 7.9,
+   "ocupados": null,
+   "ocupados_var": -66.7
+  },
+  {
+   "mes": "2006-01",
+   "desocupacion": 7.7,
+   "ocupados": null,
+   "ocupados_var": -58.2
+  },
+  {
+   "mes": "2006-02",
+   "desocupacion": 7.8,
+   "ocupados": null,
+   "ocupados_var": -45.1
+  },
+  {
+   "mes": "2006-03",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -54.6
+  },
+  {
+   "mes": "2006-04",
+   "desocupacion": 8.6,
+   "ocupados": null,
+   "ocupados_var": -57.2
+  },
+  {
+   "mes": "2006-05",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": -69.9
+  },
+  {
+   "mes": "2006-06",
+   "desocupacion": 8.9,
+   "ocupados": null,
+   "ocupados_var": -77.9
+  },
+  {
+   "mes": "2006-07",
+   "desocupacion": 8.8,
+   "ocupados": null,
+   "ocupados_var": -82.6
+  },
+  {
+   "mes": "2006-08",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": -79.7
+  },
+  {
+   "mes": "2006-09",
+   "desocupacion": 7.9,
+   "ocupados": null,
+   "ocupados_var": -70.5
+  },
+  {
+   "mes": "2006-10",
+   "desocupacion": 7.4,
+   "ocupados": null,
+   "ocupados_var": -43.4
+  },
+  {
+   "mes": "2006-11",
+   "desocupacion": 6.6,
+   "ocupados": null,
+   "ocupados_var": -1.2
+  },
+  {
+   "mes": "2006-12",
+   "desocupacion": 6.0,
+   "ocupados": null,
+   "ocupados_var": 55.8
+  },
+  {
+   "mes": "2007-01",
+   "desocupacion": 6.1,
+   "ocupados": null,
+   "ocupados_var": -4.4
+  },
+  {
+   "mes": "2007-02",
+   "desocupacion": 6.4,
+   "ocupados": null,
+   "ocupados_var": -3.6
+  },
+  {
+   "mes": "2007-03",
+   "desocupacion": 6.7,
+   "ocupados": null,
+   "ocupados_var": 48.7
+  },
+  {
+   "mes": "2007-04",
+   "desocupacion": 6.8,
+   "ocupados": null,
+   "ocupados_var": 76.6
+  },
+  {
+   "mes": "2007-05",
+   "desocupacion": 6.7,
+   "ocupados": null,
+   "ocupados_var": 128.0
+  },
+  {
+   "mes": "2007-06",
+   "desocupacion": 6.9,
+   "ocupados": null,
+   "ocupados_var": 219.7
+  },
+  {
+   "mes": "2007-07",
+   "desocupacion": 7.0,
+   "ocupados": null,
+   "ocupados_var": 240.4
+  },
+  {
+   "mes": "2007-08",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": 172.9
+  },
+  {
+   "mes": "2007-09",
+   "desocupacion": 7.7,
+   "ocupados": null,
+   "ocupados_var": 86.3
+  },
+  {
+   "mes": "2007-10",
+   "desocupacion": 7.7,
+   "ocupados": null,
+   "ocupados_var": -2.5
+  },
+  {
+   "mes": "2007-11",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": -18.8
+  },
+  {
+   "mes": "2007-12",
+   "desocupacion": 7.2,
+   "ocupados": null,
+   "ocupados_var": 11.3
+  },
+  {
+   "mes": "2008-01",
+   "desocupacion": 7.2,
+   "ocupados": null,
+   "ocupados_var": 109.6
+  },
+  {
+   "mes": "2008-02",
+   "desocupacion": 7.3,
+   "ocupados": null,
+   "ocupados_var": 46.2
+  },
+  {
+   "mes": "2008-03",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": -2.9
+  },
+  {
+   "mes": "2008-04",
+   "desocupacion": 7.6,
+   "ocupados": null,
+   "ocupados_var": -24.0
+  },
+  {
+   "mes": "2008-05",
+   "desocupacion": 8.0,
+   "ocupados": null,
+   "ocupados_var": -27.4
+  },
+  {
+   "mes": "2008-06",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": -15.8
+  },
+  {
+   "mes": "2008-07",
+   "desocupacion": 8.4,
+   "ocupados": null,
+   "ocupados_var": 12.1
+  },
+  {
+   "mes": "2008-08",
+   "desocupacion": 8.2,
+   "ocupados": null,
+   "ocupados_var": 42.3
+  },
+  {
+   "mes": "2008-09",
+   "desocupacion": 7.8,
+   "ocupados": null,
+   "ocupados_var": 42.0
+  },
+  {
+   "mes": "2008-10",
+   "desocupacion": 7.5,
+   "ocupados": null,
+   "ocupados_var": 102.8
+  },
+  {
+   "mes": "2008-11",
+   "desocupacion": 7.5,
+   "ocupados": null,
+   "ocupados_var": 80.9
+  },
+  {
+   "mes": "2008-12",
+   "desocupacion": 7.5,
+   "ocupados": null,
+   "ocupados_var": 8.2
+  },
+  {
+   "mes": "2009-01",
+   "desocupacion": 8.0,
+   "ocupados": null,
+   "ocupados_var": -85.5
+  },
+  {
+   "mes": "2009-02",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": -96.5
+  },
+  {
+   "mes": "2009-03",
+   "desocupacion": 9.2,
+   "ocupados": null,
+   "ocupados_var": -116.5
+  },
+  {
+   "mes": "2009-04",
+   "desocupacion": 9.8,
+   "ocupados": null,
+   "ocupados_var": -119.3
+  },
+  {
+   "mes": "2009-05",
+   "desocupacion": 10.2,
+   "ocupados": null,
+   "ocupados_var": -135.1
+  },
+  {
+   "mes": "2009-06",
+   "desocupacion": 10.7,
+   "ocupados": null,
+   "ocupados_var": -136.1
+  },
+  {
+   "mes": "2009-07",
+   "desocupacion": 10.8,
+   "ocupados": null,
+   "ocupados_var": -142.9
+  },
+  {
+   "mes": "2009-08",
+   "desocupacion": 10.8,
+   "ocupados": null,
+   "ocupados_var": -137.2
+  },
+  {
+   "mes": "2009-09",
+   "desocupacion": 10.2,
+   "ocupados": null,
+   "ocupados_var": -127.7
+  },
+  {
+   "mes": "2009-10",
+   "desocupacion": 9.7,
+   "ocupados": null,
+   "ocupados_var": -121.1
+  },
+  {
+   "mes": "2009-11",
+   "desocupacion": 9.1,
+   "ocupados": null,
+   "ocupados_var": -119.3
+  },
+  {
+   "mes": "2009-12",
+   "desocupacion": 8.6,
+   "ocupados": null,
+   "ocupados_var": -116.6
+  },
+  {
+   "mes": "2010-01",
+   "desocupacion": 8.7,
+   "ocupados": null,
+   "ocupados_var": 29.6
+  },
+  {
+   "mes": "2010-02",
+   "desocupacion": 8.5,
+   "ocupados": null,
+   "ocupados_var": 1311.1
+  },
+  {
+   "mes": "2010-03",
+   "desocupacion": 9.2,
+   "ocupados": 7156.2,
+   "ocupados_var": -1176.6
+  },
+  {
+   "mes": "2010-04",
+   "desocupacion": 8.8,
+   "ocupados": 7198.8,
+   "ocupados_var": -1440.2
+  },
+  {
+   "mes": "2010-05",
+   "desocupacion": 9.1,
+   "ocupados": 7181.9,
+   "ocupados_var": -906.2
+  },
+  {
+   "mes": "2010-06",
+   "desocupacion": 8.7,
+   "ocupados": 7221.6,
+   "ocupados_var": -903.0
+  },
+  {
+   "mes": "2010-07",
+   "desocupacion": 8.5,
+   "ocupados": 7256.5,
+   "ocupados_var": -707.5
+  },
+  {
+   "mes": "2010-08",
+   "desocupacion": 8.4,
+   "ocupados": 7289.2,
+   "ocupados_var": -748.7
+  },
+  {
+   "mes": "2010-09",
+   "desocupacion": 8.1,
+   "ocupados": 7389.5,
+   "ocupados_var": -1050.6
+  },
+  {
+   "mes": "2010-10",
+   "desocupacion": 7.8,
+   "ocupados": 7414.4,
+   "ocupados_var": -1203.3
+  },
+  {
+   "mes": "2010-11",
+   "desocupacion": 7.2,
+   "ocupados": 7503.1,
+   "ocupados_var": -1250.5
+  },
+  {
+   "mes": "2010-12",
+   "desocupacion": 7.2,
+   "ocupados": 7572.3,
+   "ocupados_var": -1600.2
+  },
+  {
+   "mes": "2011-01",
+   "desocupacion": 7.4,
+   "ocupados": 7615.5,
+   "ocupados_var": 759.2
+  },
+  {
+   "mes": "2011-02",
+   "desocupacion": 7.4,
+   "ocupados": 7621.0,
+   "ocupados_var": 474.0
+  },
+  {
+   "mes": "2011-03",
+   "desocupacion": 7.5,
+   "ocupados": 7623.9,
+   "ocupados_var": 6.5
+  },
+  {
+   "mes": "2011-04",
+   "desocupacion": 7.2,
+   "ocupados": 7655.1,
+   "ocupados_var": 6.3
+  },
+  {
+   "mes": "2011-05",
+   "desocupacion": 7.3,
+   "ocupados": 7665.5,
+   "ocupados_var": 6.7
+  },
+  {
+   "mes": "2011-06",
+   "desocupacion": 7.2,
+   "ocupados": 7698.5,
+   "ocupados_var": 6.6
+  },
+  {
+   "mes": "2011-07",
+   "desocupacion": 7.6,
+   "ocupados": 7659.4,
+   "ocupados_var": 5.6
+  },
+  {
+   "mes": "2011-08",
+   "desocupacion": 7.5,
+   "ocupados": 7684.2,
+   "ocupados_var": 5.4
+  },
+  {
+   "mes": "2011-09",
+   "desocupacion": 7.6,
+   "ocupados": 7688.4,
+   "ocupados_var": 4.0
+  },
+  {
+   "mes": "2011-10",
+   "desocupacion": 7.4,
+   "ocupados": 7703.1,
+   "ocupados_var": 3.9
+  },
+  {
+   "mes": "2011-11",
+   "desocupacion": 7.3,
+   "ocupados": 7716.9,
+   "ocupados_var": 2.8
+  },
+  {
+   "mes": "2011-12",
+   "desocupacion": 6.8,
+   "ocupados": 7786.9,
+   "ocupados_var": 2.8
+  },
+  {
+   "mes": "2012-01",
+   "desocupacion": 6.9,
+   "ocupados": 7816.6,
+   "ocupados_var": 2.6
+  },
+  {
+   "mes": "2012-02",
+   "desocupacion": 6.5,
+   "ocupados": 7874.1,
+   "ocupados_var": 3.3
+  },
+  {
+   "mes": "2012-03",
+   "desocupacion": 6.8,
+   "ocupados": 7844.8,
+   "ocupados_var": 2.9
+  },
+  {
+   "mes": "2012-04",
+   "desocupacion": 6.8,
+   "ocupados": 7850.5,
+   "ocupados_var": 2.6
+  },
+  {
+   "mes": "2012-05",
+   "desocupacion": 6.9,
+   "ocupados": 7838.3,
+   "ocupados_var": 2.3
+  },
+  {
+   "mes": "2012-06",
+   "desocupacion": 6.8,
+   "ocupados": 7819.5,
+   "ocupados_var": 1.6
+  },
+  {
+   "mes": "2012-07",
+   "desocupacion": 6.7,
+   "ocupados": 7809.5,
+   "ocupados_var": 2.0
+  },
+  {
+   "mes": "2012-08",
+   "desocupacion": 6.5,
+   "ocupados": 7809.9,
+   "ocupados_var": 1.6
+  },
+  {
+   "mes": "2012-09",
+   "desocupacion": 6.6,
+   "ocupados": 7874.1,
+   "ocupados_var": 2.4
+  },
+  {
+   "mes": "2012-10",
+   "desocupacion": 6.7,
+   "ocupados": 7889.4,
+   "ocupados_var": 2.4
+  },
+  {
+   "mes": "2012-11",
+   "desocupacion": 6.4,
+   "ocupados": 7924.6,
+   "ocupados_var": 2.7
+  },
+  {
+   "mes": "2012-12",
+   "desocupacion": 6.2,
+   "ocupados": 7952.3,
+   "ocupados_var": 2.1
+  },
+  {
+   "mes": "2013-01",
+   "desocupacion": 6.1,
+   "ocupados": 7998.6,
+   "ocupados_var": 2.3
+  },
+  {
+   "mes": "2013-02",
+   "desocupacion": 6.4,
+   "ocupados": 7993.3,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2013-03",
+   "desocupacion": 6.4,
+   "ocupados": 7990.7,
+   "ocupados_var": 1.9
+  },
+  {
+   "mes": "2013-04",
+   "desocupacion": 6.5,
+   "ocupados": 8019.1,
+   "ocupados_var": 2.1
+  },
+  {
+   "mes": "2013-05",
+   "desocupacion": 6.5,
+   "ocupados": 8018.3,
+   "ocupados_var": 2.3
+  },
+  {
+   "mes": "2013-06",
+   "desocupacion": 6.3,
+   "ocupados": 8004.2,
+   "ocupados_var": 2.4
+  },
+  {
+   "mes": "2013-07",
+   "desocupacion": 5.9,
+   "ocupados": 7986.8,
+   "ocupados_var": 2.3
+  },
+  {
+   "mes": "2013-08",
+   "desocupacion": 5.8,
+   "ocupados": 8008.6,
+   "ocupados_var": 2.5
+  },
+  {
+   "mes": "2013-09",
+   "desocupacion": 5.9,
+   "ocupados": 8010.8,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2013-10",
+   "desocupacion": 6.0,
+   "ocupados": 8029.6,
+   "ocupados_var": 1.8
+  },
+  {
+   "mes": "2013-11",
+   "desocupacion": 5.9,
+   "ocupados": 8067.1,
+   "ocupados_var": 1.8
+  },
+  {
+   "mes": "2013-12",
+   "desocupacion": 5.8,
+   "ocupados": 8149.4,
+   "ocupados_var": 2.5
+  },
+  {
+   "mes": "2014-01",
+   "desocupacion": 6.2,
+   "ocupados": 8171.0,
+   "ocupados_var": 2.2
+  },
+  {
+   "mes": "2014-02",
+   "desocupacion": 6.2,
+   "ocupados": 8202.9,
+   "ocupados_var": 2.6
+  },
+  {
+   "mes": "2014-03",
+   "desocupacion": 6.5,
+   "ocupados": 8156.2,
+   "ocupados_var": 2.1
+  },
+  {
+   "mes": "2014-04",
+   "desocupacion": 6.1,
+   "ocupados": 8181.3,
+   "ocupados_var": 2.0
+  },
+  {
+   "mes": "2014-05",
+   "desocupacion": 6.3,
+   "ocupados": 8156.0,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2014-06",
+   "desocupacion": 6.5,
+   "ocupados": 8120.4,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2014-07",
+   "desocupacion": 6.6,
+   "ocupados": 8085.0,
+   "ocupados_var": 1.2
+  },
+  {
+   "mes": "2014-08",
+   "desocupacion": 6.8,
+   "ocupados": 8044.5,
+   "ocupados_var": 0.4
+  },
+  {
+   "mes": "2014-09",
+   "desocupacion": 6.8,
+   "ocupados": 8088.7,
+   "ocupados_var": 1.0
+  },
+  {
+   "mes": "2014-10",
+   "desocupacion": 6.6,
+   "ocupados": 8137.9,
+   "ocupados_var": 1.3
+  },
+  {
+   "mes": "2014-11",
+   "desocupacion": 6.2,
+   "ocupados": 8207.7,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2014-12",
+   "desocupacion": 6.2,
+   "ocupados": 8249.6,
+   "ocupados_var": 1.2
+  },
+  {
+   "mes": "2015-01",
+   "desocupacion": 6.2,
+   "ocupados": 8259.2,
+   "ocupados_var": 1.1
+  },
+  {
+   "mes": "2015-02",
+   "desocupacion": 6.2,
+   "ocupados": 8263.1,
+   "ocupados_var": 0.7
+  },
+  {
+   "mes": "2015-03",
+   "desocupacion": 6.2,
+   "ocupados": 8232.2,
+   "ocupados_var": 0.9
+  },
+  {
+   "mes": "2015-04",
+   "desocupacion": 6.4,
+   "ocupados": 8230.3,
+   "ocupados_var": 0.6
+  },
+  {
+   "mes": "2015-05",
+   "desocupacion": 6.8,
+   "ocupados": 8211.8,
+   "ocupados_var": 0.7
+  },
+  {
+   "mes": "2015-06",
+   "desocupacion": 6.7,
+   "ocupados": 8215.6,
+   "ocupados_var": 1.2
+  },
+  {
+   "mes": "2015-07",
+   "desocupacion": 6.7,
+   "ocupados": 8220.8,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2015-08",
+   "desocupacion": 6.6,
+   "ocupados": 8250.1,
+   "ocupados_var": 2.6
+  },
+  {
+   "mes": "2015-09",
+   "desocupacion": 6.5,
+   "ocupados": 8302.0,
+   "ocupados_var": 2.6
+  },
+  {
+   "mes": "2015-10",
+   "desocupacion": 6.4,
+   "ocupados": 8312.1,
+   "ocupados_var": 2.1
+  },
+  {
+   "mes": "2015-11",
+   "desocupacion": 6.2,
+   "ocupados": 8359.3,
+   "ocupados_var": 1.8
+  },
+  {
+   "mes": "2015-12",
+   "desocupacion": 5.9,
+   "ocupados": 8428.5,
+   "ocupados_var": 2.2
+  },
+  {
+   "mes": "2016-01",
+   "desocupacion": 5.9,
+   "ocupados": 8452.1,
+   "ocupados_var": 2.3
+  },
+  {
+   "mes": "2016-02",
+   "desocupacion": 6.0,
+   "ocupados": 8417.1,
+   "ocupados_var": 1.9
+  },
+  {
+   "mes": "2016-03",
+   "desocupacion": 6.5,
+   "ocupados": 8360.6,
+   "ocupados_var": 1.6
+  },
+  {
+   "mes": "2016-04",
+   "desocupacion": 6.6,
+   "ocupados": 8376.2,
+   "ocupados_var": 1.8
+  },
+  {
+   "mes": "2016-05",
+   "desocupacion": 7.0,
+   "ocupados": 8350.3,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2016-06",
+   "desocupacion": 7.0,
+   "ocupados": 8337.4,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2016-07",
+   "desocupacion": 7.3,
+   "ocupados": 8336.2,
+   "ocupados_var": 1.4
+  },
+  {
+   "mes": "2016-08",
+   "desocupacion": 7.1,
+   "ocupados": 8333.2,
+   "ocupados_var": 1.0
+  },
+  {
+   "mes": "2016-09",
+   "desocupacion": 7.0,
+   "ocupados": 8378.4,
+   "ocupados_var": 0.9
+  },
+  {
+   "mes": "2016-10",
+   "desocupacion": 6.7,
+   "ocupados": 8393.7,
+   "ocupados_var": 1.0
+  },
+  {
+   "mes": "2016-11",
+   "desocupacion": 6.4,
+   "ocupados": 8467.1,
+   "ocupados_var": 1.3
+  },
+  {
+   "mes": "2016-12",
+   "desocupacion": 6.2,
+   "ocupados": 8500.7,
+   "ocupados_var": 0.9
+  },
+  {
+   "mes": "2017-01",
+   "desocupacion": 6.4,
+   "ocupados": 8534.6,
+   "ocupados_var": 1.0
+  },
+  {
+   "mes": "2017-02",
+   "desocupacion": 6.8,
+   "ocupados": 8485.7,
+   "ocupados_var": 0.8
+  },
+  {
+   "mes": "2017-03",
+   "desocupacion": 7.0,
+   "ocupados": 8484.4,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2017-04",
+   "desocupacion": 7.1,
+   "ocupados": 8499.9,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2017-05",
+   "desocupacion": 7.3,
+   "ocupados": 8535.2,
+   "ocupados_var": 2.2
+  },
+  {
+   "mes": "2017-06",
+   "desocupacion": 7.3,
+   "ocupados": 8524.1,
+   "ocupados_var": 2.2
+  },
+  {
+   "mes": "2017-07",
+   "desocupacion": 7.2,
+   "ocupados": 8537.4,
+   "ocupados_var": 2.4
+  },
+  {
+   "mes": "2017-08",
+   "desocupacion": 6.9,
+   "ocupados": 8573.5,
+   "ocupados_var": 2.9
+  },
+  {
+   "mes": "2017-09",
+   "desocupacion": 7.0,
+   "ocupados": 8613.1,
+   "ocupados_var": 2.8
+  },
+  {
+   "mes": "2017-10",
+   "desocupacion": 7.0,
+   "ocupados": 8622.7,
+   "ocupados_var": 2.7
+  },
+  {
+   "mes": "2017-11",
+   "desocupacion": 6.7,
+   "ocupados": 8712.7,
+   "ocupados_var": 2.9
+  },
+  {
+   "mes": "2017-12",
+   "desocupacion": 6.5,
+   "ocupados": 8768.7,
+   "ocupados_var": 3.2
+  },
+  {
+   "mes": "2018-01",
+   "desocupacion": 6.8,
+   "ocupados": 8793.9,
+   "ocupados_var": 3.0
+  },
+  {
+   "mes": "2018-02",
+   "desocupacion": 7.0,
+   "ocupados": 8787.1,
+   "ocupados_var": 3.6
+  },
+  {
+   "mes": "2018-03",
+   "desocupacion": 7.4,
+   "ocupados": 8759.1,
+   "ocupados_var": 3.2
+  },
+  {
+   "mes": "2018-04",
+   "desocupacion": 7.0,
+   "ocupados": 8781.1,
+   "ocupados_var": 3.3
+  },
+  {
+   "mes": "2018-05",
+   "desocupacion": 7.4,
+   "ocupados": 8766.7,
+   "ocupados_var": 2.7
+  },
+  {
+   "mes": "2018-06",
+   "desocupacion": 7.5,
+   "ocupados": 8755.5,
+   "ocupados_var": 2.7
+  },
+  {
+   "mes": "2018-07",
+   "desocupacion": 7.9,
+   "ocupados": 8708.7,
+   "ocupados_var": 2.0
+  },
+  {
+   "mes": "2018-08",
+   "desocupacion": 7.7,
+   "ocupados": 8707.2,
+   "ocupados_var": 1.6
+  },
+  {
+   "mes": "2018-09",
+   "desocupacion": 7.5,
+   "ocupados": 8710.9,
+   "ocupados_var": 1.1
+  },
+  {
+   "mes": "2018-10",
+   "desocupacion": 7.4,
+   "ocupados": 8773.8,
+   "ocupados_var": 1.8
+  },
+  {
+   "mes": "2018-11",
+   "desocupacion": 7.3,
+   "ocupados": 8829.0,
+   "ocupados_var": 1.3
+  },
+  {
+   "mes": "2018-12",
+   "desocupacion": 7.1,
+   "ocupados": 8914.2,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2019-01",
+   "desocupacion": 7.1,
+   "ocupados": 8928.0,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2019-02",
+   "desocupacion": 7.0,
+   "ocupados": 8907.6,
+   "ocupados_var": 1.4
+  },
+  {
+   "mes": "2019-03",
+   "desocupacion": 7.2,
+   "ocupados": 8879.1,
+   "ocupados_var": 1.4
+  },
+  {
+   "mes": "2019-04",
+   "desocupacion": 7.1,
+   "ocupados": 8916.0,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2019-05",
+   "desocupacion": 7.2,
+   "ocupados": 8925.3,
+   "ocupados_var": 1.8
+  },
+  {
+   "mes": "2019-06",
+   "desocupacion": 7.3,
+   "ocupados": 8922.6,
+   "ocupados_var": 1.9
+  },
+  {
+   "mes": "2019-07",
+   "desocupacion": 7.5,
+   "ocupados": 8910.6,
+   "ocupados_var": 2.3
+  },
+  {
+   "mes": "2019-08",
+   "desocupacion": 7.6,
+   "ocupados": 8928.0,
+   "ocupados_var": 2.5
+  },
+  {
+   "mes": "2019-09",
+   "desocupacion": 7.3,
+   "ocupados": 9000.1,
+   "ocupados_var": 3.3
+  },
+  {
+   "mes": "2019-10",
+   "desocupacion": 7.1,
+   "ocupados": 8994.4,
+   "ocupados_var": 2.5
+  },
+  {
+   "mes": "2019-11",
+   "desocupacion": 7.0,
+   "ocupados": 9045.4,
+   "ocupados_var": 2.5
+  },
+  {
+   "mes": "2019-12",
+   "desocupacion": 7.1,
+   "ocupados": 9087.1,
+   "ocupados_var": 1.9
+  },
+  {
+   "mes": "2020-01",
+   "desocupacion": 7.4,
+   "ocupados": 9115.6,
+   "ocupados_var": 2.1
+  },
+  {
+   "mes": "2020-02",
+   "desocupacion": 7.8,
+   "ocupados": 9063.4,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2020-03",
+   "desocupacion": 8.2,
+   "ocupados": 8942.4,
+   "ocupados_var": 0.7
+  },
+  {
+   "mes": "2020-04",
+   "desocupacion": 9.0,
+   "ocupados": 8235.9,
+   "ocupados_var": -7.6
+  },
+  {
+   "mes": "2020-05",
+   "desocupacion": 11.2,
+   "ocupados": 7450.5,
+   "ocupados_var": -16.5
+  },
+  {
+   "mes": "2020-06",
+   "desocupacion": 12.2,
+   "ocupados": 7142.6,
+   "ocupados_var": -19.9
+  },
+  {
+   "mes": "2020-07",
+   "desocupacion": 13.1,
+   "ocupados": 7073.2,
+   "ocupados_var": -20.6
+  },
+  {
+   "mes": "2020-08",
+   "desocupacion": 12.9,
+   "ocupados": 7191.4,
+   "ocupados_var": -19.5
+  },
+  {
+   "mes": "2020-09",
+   "desocupacion": 12.3,
+   "ocupados": 7365.1,
+   "ocupados_var": -18.2
+  },
+  {
+   "mes": "2020-10",
+   "desocupacion": 11.6,
+   "ocupados": 7667.7,
+   "ocupados_var": -14.8
+  },
+  {
+   "mes": "2020-11",
+   "desocupacion": 10.8,
+   "ocupados": 7916.7,
+   "ocupados_var": -12.5
+  },
+  {
+   "mes": "2020-12",
+   "desocupacion": 10.3,
+   "ocupados": 8026.2,
+   "ocupados_var": -11.7
+  },
+  {
+   "mes": "2021-01",
+   "desocupacion": 10.2,
+   "ocupados": 8121.4,
+   "ocupados_var": -10.9
+  },
+  {
+   "mes": "2021-02",
+   "desocupacion": 10.3,
+   "ocupados": 8167.6,
+   "ocupados_var": -9.9
+  },
+  {
+   "mes": "2021-03",
+   "desocupacion": 10.4,
+   "ocupados": 8148.2,
+   "ocupados_var": -8.9
+  },
+  {
+   "mes": "2021-04",
+   "desocupacion": 10.2,
+   "ocupados": 8104.1,
+   "ocupados_var": -1.6
+  },
+  {
+   "mes": "2021-05",
+   "desocupacion": 10.0,
+   "ocupados": 8041.1,
+   "ocupados_var": 7.9
+  },
+  {
+   "mes": "2021-06",
+   "desocupacion": 9.5,
+   "ocupados": 8041.2,
+   "ocupados_var": 12.6
+  },
+  {
+   "mes": "2021-07",
+   "desocupacion": 8.9,
+   "ocupados": 8148.9,
+   "ocupados_var": 15.2
+  },
+  {
+   "mes": "2021-08",
+   "desocupacion": 8.5,
+   "ocupados": 8258.8,
+   "ocupados_var": 14.8
+  },
+  {
+   "mes": "2021-09",
+   "desocupacion": 8.4,
+   "ocupados": 8345.2,
+   "ocupados_var": 13.3
+  },
+  {
+   "mes": "2021-10",
+   "desocupacion": 8.1,
+   "ocupados": 8456.5,
+   "ocupados_var": 10.3
+  },
+  {
+   "mes": "2021-11",
+   "desocupacion": 7.5,
+   "ocupados": 8558.4,
+   "ocupados_var": 8.1
+  },
+  {
+   "mes": "2021-12",
+   "desocupacion": 7.2,
+   "ocupados": 8678.3,
+   "ocupados_var": 8.1
+  },
+  {
+   "mes": "2022-01",
+   "desocupacion": 7.3,
+   "ocupados": 8712.9,
+   "ocupados_var": 7.3
+  },
+  {
+   "mes": "2022-02",
+   "desocupacion": 7.5,
+   "ocupados": 8768.6,
+   "ocupados_var": 7.4
+  },
+  {
+   "mes": "2022-03",
+   "desocupacion": 7.8,
+   "ocupados": 8797.6,
+   "ocupados_var": 8.0
+  },
+  {
+   "mes": "2022-04",
+   "desocupacion": 7.7,
+   "ocupados": 8835.5,
+   "ocupados_var": 9.0
+  },
+  {
+   "mes": "2022-05",
+   "desocupacion": 7.8,
+   "ocupados": 8855.1,
+   "ocupados_var": 10.1
+  },
+  {
+   "mes": "2022-06",
+   "desocupacion": 7.8,
+   "ocupados": 8838.4,
+   "ocupados_var": 9.9
+  },
+  {
+   "mes": "2022-07",
+   "desocupacion": 7.9,
+   "ocupados": 8849.8,
+   "ocupados_var": 8.6
+  },
+  {
+   "mes": "2022-08",
+   "desocupacion": 7.9,
+   "ocupados": 8853.3,
+   "ocupados_var": 7.2
+  },
+  {
+   "mes": "2022-09",
+   "desocupacion": 8.0,
+   "ocupados": 8843.5,
+   "ocupados_var": 6.0
+  },
+  {
+   "mes": "2022-10",
+   "desocupacion": 8.0,
+   "ocupados": 8869.3,
+   "ocupados_var": 4.9
+  },
+  {
+   "mes": "2022-11",
+   "desocupacion": 7.9,
+   "ocupados": 8883.1,
+   "ocupados_var": 3.8
+  },
+  {
+   "mes": "2022-12",
+   "desocupacion": 7.9,
+   "ocupados": 8965.2,
+   "ocupados_var": 3.3
+  },
+  {
+   "mes": "2023-01",
+   "desocupacion": 8.0,
+   "ocupados": 9008.5,
+   "ocupados_var": 3.4
+  },
+  {
+   "mes": "2023-02",
+   "desocupacion": 8.4,
+   "ocupados": 9030.2,
+   "ocupados_var": 3.0
+  },
+  {
+   "mes": "2023-03",
+   "desocupacion": 8.8,
+   "ocupados": 9006.1,
+   "ocupados_var": 2.4
+  },
+  {
+   "mes": "2023-04",
+   "desocupacion": 8.7,
+   "ocupados": 9006.7,
+   "ocupados_var": 1.9
+  },
+  {
+   "mes": "2023-05",
+   "desocupacion": 8.5,
+   "ocupados": 9034.2,
+   "ocupados_var": 2.0
+  },
+  {
+   "mes": "2023-06",
+   "desocupacion": 8.5,
+   "ocupados": 9035.1,
+   "ocupados_var": 2.2
+  },
+  {
+   "mes": "2023-07",
+   "desocupacion": 8.8,
+   "ocupados": 9028.6,
+   "ocupados_var": 2.0
+  },
+  {
+   "mes": "2023-08",
+   "desocupacion": 9.0,
+   "ocupados": 9005.4,
+   "ocupados_var": 1.7
+  },
+  {
+   "mes": "2023-09",
+   "desocupacion": 8.9,
+   "ocupados": 9023.5,
+   "ocupados_var": 2.0
+  },
+  {
+   "mes": "2023-10",
+   "desocupacion": 8.9,
+   "ocupados": 9053.0,
+   "ocupados_var": 2.1
+  },
+  {
+   "mes": "2023-11",
+   "desocupacion": 8.7,
+   "ocupados": 9138.4,
+   "ocupados_var": 2.9
+  },
+  {
+   "mes": "2023-12",
+   "desocupacion": 8.5,
+   "ocupados": 9223.1,
+   "ocupados_var": 2.9
+  },
+  {
+   "mes": "2024-01",
+   "desocupacion": 8.4,
+   "ocupados": 9273.4,
+   "ocupados_var": 2.9
+  },
+  {
+   "mes": "2024-02",
+   "desocupacion": 8.5,
+   "ocupados": 9309.6,
+   "ocupados_var": 3.1
+  },
+  {
+   "mes": "2024-03",
+   "desocupacion": 8.7,
+   "ocupados": 9308.7,
+   "ocupados_var": 3.4
+  },
+  {
+   "mes": "2024-04",
+   "desocupacion": 8.5,
+   "ocupados": 9339.3,
+   "ocupados_var": 3.7
+  },
+  {
+   "mes": "2024-05",
+   "desocupacion": 8.3,
+   "ocupados": 9331.6,
+   "ocupados_var": 3.3
+  },
+  {
+   "mes": "2024-06",
+   "desocupacion": 8.3,
+   "ocupados": 9321.4,
+   "ocupados_var": 3.2
+  },
+  {
+   "mes": "2024-07",
+   "desocupacion": 8.7,
+   "ocupados": 9257.5,
+   "ocupados_var": 2.5
+  },
+  {
+   "mes": "2024-08",
+   "desocupacion": 8.9,
+   "ocupados": 9235.1,
+   "ocupados_var": 2.5
+  },
+  {
+   "mes": "2024-09",
+   "desocupacion": 8.7,
+   "ocupados": 9243.4,
+   "ocupados_var": 2.4
+  },
+  {
+   "mes": "2024-10",
+   "desocupacion": 8.6,
+   "ocupados": 9249.0,
+   "ocupados_var": 2.2
+  },
+  {
+   "mes": "2024-11",
+   "desocupacion": 8.2,
+   "ocupados": 9286.0,
+   "ocupados_var": 1.6
+  },
+  {
+   "mes": "2024-12",
+   "desocupacion": 8.1,
+   "ocupados": 9306.1,
+   "ocupados_var": 0.9
+  },
+  {
+   "mes": "2025-01",
+   "desocupacion": 8.0,
+   "ocupados": 9394.1,
+   "ocupados_var": 1.3
+  },
+  {
+   "mes": "2025-02",
+   "desocupacion": 8.4,
+   "ocupados": 9396.9,
+   "ocupados_var": 0.9
+  },
+  {
+   "mes": "2025-03",
+   "desocupacion": 8.7,
+   "ocupados": 9388.8,
+   "ocupados_var": 0.9
+  },
+  {
+   "mes": "2025-04",
+   "desocupacion": 8.8,
+   "ocupados": 9359.3,
+   "ocupados_var": 0.2
+  },
+  {
+   "mes": "2025-05",
+   "desocupacion": 8.9,
+   "ocupados": 9346.2,
+   "ocupados_var": 0.2
+  },
+  {
+   "mes": "2025-06",
+   "desocupacion": 8.9,
+   "ocupados": 9321.5,
+   "ocupados_var": 0.0
+  },
+  {
+   "mes": "2025-07",
+   "desocupacion": 8.7,
+   "ocupados": 9330.3,
+   "ocupados_var": 0.8
+  },
+  {
+   "mes": "2025-08",
+   "desocupacion": 8.6,
+   "ocupados": 9355.1,
+   "ocupados_var": 1.3
+  },
+  {
+   "mes": "2025-09",
+   "desocupacion": 8.5,
+   "ocupados": 9377.6,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2025-10",
+   "desocupacion": 8.4,
+   "ocupados": 9386.4,
+   "ocupados_var": 1.5
+  },
+  {
+   "mes": "2025-11",
+   "desocupacion": 8.4,
+   "ocupados": 9401.6,
+   "ocupados_var": 1.2
+  },
+  {
+   "mes": "2025-12",
+   "desocupacion": 8.0,
+   "ocupados": 9473.3,
+   "ocupados_var": 1.8
+  },
+  {
+   "mes": "2026-01",
+   "desocupacion": 8.3,
+   "ocupados": 9503.1,
+   "ocupados_var": 1.2
+  },
+  {
+   "mes": "2026-02",
+   "desocupacion": 8.3,
+   "ocupados": 9491.6,
+   "ocupados_var": 1.0
+  },
+  {
+   "mes": "2026-03",
+   "desocupacion": 8.9,
+   "ocupados": 9434.2,
+   "ocupados_var": 0.5
+  },
+  {
+   "mes": "2026-04",
+   "desocupacion": 9.1,
+   "ocupados": 9427.6,
+   "ocupados_var": 0.7
+  },
+  {
+   "mes": "2026-05",
+   "desocupacion": 9.4,
+   "ocupados": 9416.4,
+   "ocupados_var": 0.8
+  },
+  {
+   "mes": "2026-06",
+   "desocupacion": 9.4,
+   "ocupados": 9403.3,
+   "ocupados_var": 0.9
+  },
+  {
+   "mes": "2026-07",
+   "desocupacion": 9.5,
+   "ocupados": 9314.0,
+   "ocupados_var": -0.2
+  },
+  {
+   "mes": "2026-08",
+   "desocupacion": 9.6,
+   "ocupados": 9273.7,
+   "ocupados_var": -0.9
+  },
+  {
+   "mes": "2026-09",
+   "desocupacion": 9.8,
+   "ocupados": 9274.7,
+   "ocupados_var": -1.1
+  },
+  {
+   "mes": "2026-10",
+   "desocupacion": 10.0,
+   "ocupados": 9351.0,
+   "ocupados_var": -0.4
+  }
+ ]
+}
