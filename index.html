@@ -583,21 +583,30 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
 .fila-alto i{font-style:normal;color:var(--azul);white-space:nowrap;}
 .fila b{display:block;color:var(--tinta);font-weight:600;line-height:1.42;margin-top:3px;transition:color .15s;}
 
-/* el archivo completo: dos pestañas sobrias */
-.puertas{padding:40px 0 0;}
-.puerta{scroll-margin-top:96px;}
-.puertas .env{display:flex;gap:10px;grid-template-columns:none;border-bottom:1px solid var(--regla);padding-bottom:18px;}
-.puertas .env::before{content:"Archivo completo";font-family:"DM Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);align-self:center;margin-right:10px;}
-.puerta{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:none;border:1px solid var(--regla);grid-template-rows:none;}
+/* vistas: Todos · Informes largos · Flash, justo bajo la barra de datos */
+.puertas{padding:30px 0 0;scroll-margin-top:80px;}
+.puertas .env{display:flex;gap:8px;flex-wrap:wrap;grid-template-columns:none;}
+.puerta{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:none;border:1px solid var(--regla);grid-template-rows:none;color:var(--cuerpo);}
 .puerta::after{display:none;}
-.puerta:hover{transform:none;}
-.puerta[aria-expanded="true"]{background:var(--azul);border-color:var(--azul);}
-.puerta[aria-expanded="true"] .puerta-tit,.puerta[aria-expanded="true"] .puerta-n{color:#fff;}
-.puerta-tit{font-size:.9rem;font-weight:600;margin:0;letter-spacing:0;line-height:1.2;}
-.puerta-n{order:2;margin:0;font-size:.7rem;letter-spacing:.04em;text-transform:none;white-space:nowrap;}
+.puerta:hover{transform:none;border-color:var(--azul-tenue);}
+.puerta[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);}
+.puerta[aria-pressed="true"] .puerta-tit,.puerta[aria-pressed="true"] .puerta-n{color:#fff;}
+.puerta-tit{font-size:.88rem;font-weight:600;margin:0;letter-spacing:0;line-height:1.2;color:var(--tinta);}
+.puerta-n{margin:0;font-size:.72rem;letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--tenue);}
 .puerta-baja,.puerta-pie{display:none;}
-@media (max-width:560px){ .puertas .env::before,.puerta-n{display:none;} .puerta{flex:1;justify-content:center;} }
-.panel{padding-top:34px;}
+@media (max-width:480px){ .puertas .env{flex-wrap:nowrap;gap:6px;} .puerta{flex:1 1 auto;justify-content:center;padding:8px 10px;} .puerta-n{display:none;} }
+.ultimos{padding-top:34px;}
+.ultimos[hidden]{display:none;}
+
+/* dentro de cada vista: filtros en una fila sobre la lista */
+.panel .rubro{font-size:1rem;font-weight:600;color:var(--tinta);transition:color .15s;}
+.panel summary:hover .rubro,.panel details[open] .rubro{color:var(--azul);}
+.panel{padding-top:30px;}
+.panel .pliego{grid-template-columns:1fr;}
+.panel .riel{position:static;border-right:0;padding:0 0 22px;margin:0 0 8px;border-bottom:1px solid var(--regla);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.panel .riel .rotulo{margin:0;}
+.panel .temas{display:flex;flex-wrap:wrap;gap:6px;}
+.panel .columna{padding:18px 0 0;}
 
 /* pie: equipo */
 .colofon{margin-top:64px;background:none;padding:40px 0 56px;}
@@ -653,8 +662,23 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     </div>
   </section>
 
+  <!-- Tres vistas: Todos (las dos columnas), Informes largos y Flash (el archivo completo con filtros). -->
+  <nav class="puertas" aria-label="Vistas del archivo">
+    <div class="env">
+      <button class="puerta" type="button" id="puerta-todos" data-panel="ultimos" aria-pressed="true">
+        <span class="puerta-tit">Todos</span>
+      </button>
+      <button class="puerta" type="button" id="puerta-informes" data-panel="panel-informes" aria-pressed="false">
+        <span class="puerta-tit">Informes largos</span><span class="puerta-n" id="n-informes">18</span>
+      </button>
+      <button class="puerta" type="button" id="puerta-flash" data-panel="panel-flash" aria-pressed="false">
+        <span class="puerta-tit">Flash</span><span class="puerta-n" id="n-flash">17</span>
+      </button>
+    </div>
+  </nav>
+
   <!-- Las dos columnas se llenan solas con las fichas más recientes del archivo. -->
-  <section class="ultimos" aria-label="Últimas publicaciones">
+  <section class="ultimos" id="ultimos" aria-label="Últimas publicaciones">
     <div class="env">
       <div class="col">
         <div class="col-tit"><h2>Informes</h2><button class="ver" type="button" id="ir-informes">Ver los <span id="n-informes-ver">18</span> <i aria-hidden="true">→</i></button></div>
@@ -667,27 +691,6 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     </div>
   </section>
 
-  <section class="puertas" aria-label="Secciones del archivo">
-    <div class="env">
-
-      <button class="puerta" type="button" id="puerta-informes"
-              data-panel="panel-informes" aria-expanded="false" aria-controls="panel-informes">
-        <span class="puerta-n"><span id="n-informes">11</span> publicados</span>
-        <span class="puerta-tit">Informes</span>
-        <span class="puerta-baja">Análisis de fondo sobre coyuntura macroeconómica y de mercados. Entre 3 y 7 páginas, con los puntos clave del documento y el PDF completo.</span>
-        <span class="puerta-pie">Ver informes <i class="flecha" aria-hidden="true"></i></span>
-      </button>
-
-      <button class="puerta" type="button" id="puerta-flash"
-              data-panel="panel-flash" aria-expanded="false" aria-controls="panel-flash">
-        <span class="puerta-n"><span id="n-flash">2</span> publicados</span>
-        <span class="puerta-tit">Flash</span>
-        <span class="puerta-baja">Lectura inmediata de distintos datos económicos y financieros. Una página, con la cifra protagonista, el veredicto y los datos de apoyo.</span>
-        <span class="puerta-pie">Ver flash <i class="flecha" aria-hidden="true"></i></span>
-      </button>
-
-    </div>
-  </section>
 
   <div class="env panel" id="panel-flash" hidden>
     <div class="pliego">
@@ -1651,36 +1654,33 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
   }
 
   function abrir(id, mover) {
+    /* Una sola vista visible: "ultimos" (Todos), panel-informes o panel-flash. */
+    id = id || "ultimos";
     puertas.forEach(function (b) {
       var destino = b.getAttribute("data-panel");
       var panel   = document.getElementById(destino);
       var activa  = destino === id;
-      b.setAttribute("aria-expanded", String(activa));
+      b.setAttribute("aria-pressed", String(activa));
       if (panel) {
         panel.hidden = !activa;
         if (activa) { revelar(panel); }
       }
     });
-    if (id && mover) {
-      var abierta = document.getElementById(id === "panel-informes"
-        ? "puerta-informes" : "puerta-flash");
-      if (abierta) {
-        abierta.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
-      }
+    if (mover) {
+      var barra = document.querySelector(".puertas");
+      if (barra) { barra.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }); }
     }
-    if (id && history.replaceState) {
-      history.replaceState(null, "", "#" + (id === "panel-informes" ? "informes" : "flash"));
+    if (history.replaceState) {
+      var h = id === "panel-informes" ? "#informes" : id === "panel-flash" ? "#flash" : window.location.pathname;
+      history.replaceState(null, "", h);
     }
   }
 
   puertas.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var yaAbierta = b.getAttribute("aria-expanded") === "true";
-      abrir(yaAbierta ? null : b.getAttribute("data-panel"), !yaAbierta);
-    });
+    b.addEventListener("click", function () { abrir(b.getAttribute("data-panel"), false); });
   });
 
-  /* Los enlaces de la tapa abren el apartado que corresponde. */
+  /* "Ver los N" abre la vista que corresponde. */
   var irInf = document.getElementById("ir-informes");
   var irFla = document.getElementById("ir-flash");
   if (irInf) { irInf.addEventListener("click", function () { abrir("panel-informes", true); }); }
