@@ -519,32 +519,6 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
 .remate a{color:var(--tenue);text-decoration:none;border-bottom:1px solid var(--regla);}
 .remate a:hover{color:var(--azul);border-bottom-color:var(--azul);}
 
-/* ─── nube de términos ──────────────────────────────────── */
-.nube{padding:0 0 12px;}
-.nube .barra{margin-bottom:30px;}
-.voces{
-  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
-  gap:6px 26px;padding:8px 0 26px;
-}
-.voz{
-  font-size:var(--s);line-height:1.3;letter-spacing:-.02em;
-  transition:color .18s,opacity .18s;
-}
-.voz-a{color:var(--azul);font-weight:700;}
-.voz-b{color:var(--tinta);font-weight:600;}
-.voz-c{color:var(--tenue);font-weight:400;}
-.voces:hover .voz{opacity:.42;}
-.voces .voz:hover{color:var(--azul);opacity:1;}
-.nube-pie{
-  font-family:"DM Mono",ui-monospace,monospace;font-size:.71rem;
-  color:var(--tenue);text-align:center;margin:0;
-  padding-top:16px;border-top:1px solid var(--regla);
-}
-@media (max-width:640px){
-  .voces{gap:4px 16px;}
-  .voz{font-size:calc(var(--s) * .8);}
-}
-
 /* ─── entrada en escena ─────────────────────────────────── */
 .surge{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1);}
 .surge.dentro{opacity:1;transform:none;}
@@ -571,6 +545,70 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
 .gf-svg .gf-cero{stroke:var(--tenue);stroke-width:1;}
 .gf-pie{margin:8px 0 0;font-size:.72rem;color:var(--tenue);line-height:1.5;}
 .gf-aviso{color:#B3261E;font-weight:600;}
+
+/* ─── diseño tablero (dic 2026) ─────────────────────────── */
+.menu{display:flex;gap:26px;}
+.menu a{font-size:.84rem;font-weight:500;color:var(--tenue);text-decoration:none;}
+.menu a:hover{color:var(--azul);}
+@media (max-width:560px){ .menu{gap:16px;} .menu a{font-size:.78rem;} .marca span{display:none;} }
+
+.portada{padding:64px 0 0;overflow:visible;}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px;}
+.hero h1{font-size:clamp(2rem,4vw,2.6rem);color:var(--tinta);max-width:none;letter-spacing:-.02em;}
+.hero .bajada{font-weight:400;color:var(--tenue);font-size:.98rem;max-width:58ch;margin:10px 0 0;line-height:1.6;}
+.fuente-cifras{font-family:"DM Mono",ui-monospace,monospace;font-size:.72rem;color:var(--tenue);margin:0;}
+
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-top:1px solid var(--tinta);border-bottom:1px solid var(--regla);}
+.cifra{padding:22px 20px 20px;margin:0;border-right:0;border-left:1px solid var(--regla);}
+.cifra:first-child{border-left:0;padding-left:0;}
+.cifra dd{font-size:clamp(1.7rem,3.2vw,2.15rem);font-weight:600;color:var(--azul);margin-top:4px;}
+.cifra small{display:block;font-size:.76rem;color:var(--tenue);margin-top:2px;}
+@media (max-width:720px){
+  .cifras{grid-template-columns:1fr 1fr;}
+  .cifra:nth-child(3){border-left:0;padding-left:0;}
+  .cifra:nth-child(n+3){border-top:1px solid var(--regla);}
+}
+
+.ultimos{padding:56px 0 24px;}
+.ultimos .env{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+@media (max-width:760px){ .ultimos .env{grid-template-columns:1fr;gap:44px;} }
+.col-tit{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+.col-tit h2{margin:0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta);}
+.ver{font:500 .84rem Montserrat,sans-serif;color:var(--azul);background:none;border:0;padding:0;cursor:pointer;}
+.ver:hover{text-decoration:underline;}
+.ver i{font-style:normal;}
+.fila{display:block;padding:14px 0;border-bottom:1px solid var(--regla);text-decoration:none;}
+.fila:hover b{color:var(--azul);}
+.fila-alto{display:flex;justify-content:space-between;gap:12px;font-family:"DM Mono",ui-monospace,monospace;font-size:.74rem;color:var(--tenue);}
+.fila-alto i{font-style:normal;color:var(--azul);white-space:nowrap;}
+.fila b{display:block;color:var(--tinta);font-weight:600;line-height:1.42;margin-top:3px;transition:color .15s;}
+
+/* el archivo completo: dos pestañas sobrias */
+.puertas{padding:40px 0 0;}
+.puerta{scroll-margin-top:96px;}
+.puertas .env{display:flex;gap:10px;grid-template-columns:none;border-bottom:1px solid var(--regla);padding-bottom:18px;}
+.puertas .env::before{content:"Archivo completo";font-family:"DM Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);align-self:center;margin-right:10px;}
+.puerta{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:none;border:1px solid var(--regla);grid-template-rows:none;}
+.puerta::after{display:none;}
+.puerta:hover{transform:none;}
+.puerta[aria-expanded="true"]{background:var(--azul);border-color:var(--azul);}
+.puerta[aria-expanded="true"] .puerta-tit,.puerta[aria-expanded="true"] .puerta-n{color:#fff;}
+.puerta-tit{font-size:.9rem;font-weight:600;margin:0;letter-spacing:0;line-height:1.2;}
+.puerta-n{order:2;margin:0;font-size:.7rem;letter-spacing:.04em;text-transform:none;white-space:nowrap;}
+.puerta-baja,.puerta-pie{display:none;}
+@media (max-width:560px){ .puertas .env::before,.puerta-n{display:none;} .puerta{flex:1;justify-content:center;} }
+.panel{padding-top:34px;}
+
+/* pie: equipo */
+.colofon{margin-top:64px;background:none;padding:40px 0 56px;}
+.colofon .env{gap:28px;}
+.pie-equipo{width:100%;}
+.pie-equipo .rotulo{text-align:center;}
+.pie-equipo .equipo{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;}
+.pie-equipo .equipo li{display:flex;flex-direction:column;font-size:.82rem;line-height:1.4;}
+.pie-equipo .equipo a,.pie-equipo .equipo b{color:var(--tinta);font-weight:600;text-decoration:none;}
+.pie-equipo .equipo a:hover{color:var(--azul);}
+.pie-equipo .equipo span{font-size:.72rem;color:var(--tenue);}
 </style>
 
 <noscript><style>.surge{opacity:1;transform:none;}</style></noscript>
@@ -586,81 +624,50 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
         <span>Área de Research</span>
       </span>
     </a>
-    <div class="folio">
-      <em>Research · Club de Finanzas FEN</em>
-      <span class="pag">p.&nbsp;<span id="folio-n">1</span></span>
-    </div>
-  </div>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#informes" data-ir="panel-informes">Informes</a>
+      <a href="#flash" data-ir="panel-flash">Flash</a>
+      <a href="#equipo">Equipo</a>
+    </nav>
 </header>
 
 <main>
   <section class="portada">
     <div class="env">
-      <p class="epigrafe">Facultad de Economía y Negocios · Universidad de Chile</p>
-      <h1>Informes</h1>
-      <p class="bajada">Club de Finanzas FEN UChile – Área de Research</p>
-      <p class="entrada">Somos el <strong>equipo de Research</strong> del Club de Finanzas. Escribimos desde el quehacer universitario, con un objetivo: <strong>acercar a los estudiantes a la actualidad financiera y económica</strong>. Esta página es el repositorio de todos los informes hechos por el equipo.</p>
+      <div class="hero">
+        <div>
+          <h1>Research</h1>
+          <p class="bajada">Coyuntura macroeconómica y de mercados, desde la universidad. Informes de fondo y flash de cada dato relevante, hechos por el equipo de Research del Club de Finanzas FEN UChile.</p>
+        </div>
+        <p class="fuente-cifras" id="cifras-fecha">Datos del Banco Central de Chile</p>
+      </div>
 
-      <div class="zocalo">
-        <i class="buho filigrana" aria-hidden="true"></i>
-        <dl class="cifras">
-          <div class="cifra">
-            <dt>Informes</dt>
-            <dd id="portada-informes">11</dd>
-          </div>
-          <div class="cifra">
-            <dt>Flash</dt>
-            <dd id="portada-flash">2</dd>
-          </div>
-          <div class="cifra">
-            <dt>Período</dt>
-            <dd id="portada-periodo">abr <small>–</small> sept <small>2026</small></dd>
-          </div>
-        </dl>
+      <!-- Las cifras se actualizan solas desde datos/*.json (los baja el cron diario).
+           Los valores escritos aquí son solo el respaldo si el JS no corre. -->
+      <dl class="cifras" id="cifras">
+        <div class="cifra" data-ind="imacec"><dt>Imacec</dt><dd>−1,7%</dd><small>octubre, anual</small></div>
+        <div class="cifra" data-ind="ipc"><dt>IPC</dt><dd>4,8%</dd><small>noviembre, 12 meses</small></div>
+        <div class="cifra" data-ind="tpm"><dt>TPM</dt><dd>4,75%</dd><small>desde el 16 dic</small></div>
+        <div class="cifra" data-ind="empleo"><dt>Desempleo</dt><dd>10,0%</dd><small>ago-oct</small></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Las dos columnas se llenan solas con las fichas más recientes del archivo. -->
+  <section class="ultimos" aria-label="Últimas publicaciones">
+    <div class="env">
+      <div class="col">
+        <div class="col-tit"><h2>Informes</h2><button class="ver" type="button" id="ir-informes">Ver los <span id="n-informes-ver">18</span> <i aria-hidden="true">→</i></button></div>
+        <div id="ult-informes"></div>
+      </div>
+      <div class="col">
+        <div class="col-tit"><h2>Flash</h2><button class="ver" type="button" id="ir-flash">Ver los <span id="n-flash-ver">17</span> <i aria-hidden="true">→</i></button></div>
+        <div id="ult-flash"></div>
       </div>
     </div>
   </section>
 
-  <!-- La tapa se llena sola desde las fichas del archivo: nunca hay que
-       actualizarla a mano al publicar. Si el JS no corre, queda oculta. -->
-  <section class="tapa surge" id="tapa" aria-labelledby="tapa-rotulo" hidden>
-    <div class="env">
-
-      <article class="nota">
-        <p class="rotulo" id="tapa-rotulo">Último informe</p>
-        <span class="nota-fecha" id="nota-fecha"></span>
-        <a class="nota-tit" id="nota-tit" href="#" target="_blank" rel="noopener"></a>
-        <p class="nota-bajada" id="nota-bajada"></p>
-        <div class="nota-pie">
-          <a class="abrir" id="nota-abrir" href="#" target="_blank" rel="noopener">Abrir informe ↗</a>
-          <button class="mas" type="button" id="ir-informes">Ver el archivo <i class="flecha" aria-hidden="true"></i></button>
-        </div>
-      </article>
-
-      <aside class="secundarias" aria-labelledby="mini-rotulo">
-        <p class="rotulo" id="mini-rotulo">Últimos flash</p>
-        <div id="lista-mini"></div>
-        <button class="mas" type="button" id="ir-flash">Ver todos los flash <i class="flecha" aria-hidden="true"></i></button>
-      </aside>
-
-    </div>
-  </section>
-
-  <section class="tira-equipo surge" aria-labelledby="equipo-rotulo">
-    <div class="env">
-      <p class="rotulo" id="equipo-rotulo">Equipo</p>
-      <ul class="equipo">
-        <li><a href="https://www.linkedin.com/in/ram%C3%B3n-mazuela-barr%C3%ADa-8b4698320/" target="_blank" rel="noopener" aria-label="Ramón Mazuela Barría en LinkedIn">Ramón Mazuela</a><span>Head of Research</span></li>
-        <li><a href="https://www.linkedin.com/in/nigonzalez/" target="_blank" rel="noopener" aria-label="Nicolás González en LinkedIn">Nicolás González</a><span>Finance Lead Researcher</span></li>
-        <li><a href="https://www.linkedin.com/in/catalina-solange-cortez-boggen-81739b15b/" target="_blank" rel="noopener" aria-label="Catalina Cortez en LinkedIn">Catalina Cortez</a><span>Macroeconomics Lead Researcher</span></li>
-        <li><a href="https://www.linkedin.com/in/daniela-olmedo-13a029318/" target="_blank" rel="noopener" aria-label="Daniela Olmedo en LinkedIn">Daniela Olmedo</a><span>Research Analyst</span></li>
-        <li><a href="https://www.linkedin.com/in/juan-parra-angel-a0b727187/" target="_blank" rel="noopener" aria-label="Juan Parra en LinkedIn">Juan Parra</a><span>Research Analyst</span></li>
-        <li><b>Lucas Valenzuela</b><span>Research Analyst</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="puertas surge" aria-label="Secciones del archivo">
+  <section class="puertas" aria-label="Secciones del archivo">
     <div class="env">
 
       <button class="puerta" type="button" id="puerta-informes"
@@ -1465,60 +1472,21 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     </div>
   </div>
 
-  <section class="nube surge" aria-labelledby="nube-rotulo">
-    <div class="env">
-      <div class="barra">
-        <p class="rotulo" id="nube-rotulo">Temas recurrentes</p>
-      </div>
-      <div class="voces">
-        <span class="voz voz-c" style="--s:1.28rem" title="16 menciones">vivienda</span>
-        <span class="voz voz-b" style="--s:1.67rem" title="26 menciones">costos</span>
-        <span class="voz voz-c" style="--s:1.24rem" title="15 menciones">PIB</span>
-        <span class="voz voz-b" style="--s:1.33rem" title="17 menciones">tasas</span>
-        <span class="voz voz-c" style="--s:1.24rem" title="15 menciones">alza</span>
-        <span class="voz voz-c" style="--s:1.24rem" title="15 menciones">impacto</span>
-        <span class="voz voz-b" style="--s:1.67rem" title="26 menciones">activos</span>
-        <span class="voz voz-b" style="--s:1.53rem" title="22 menciones">dólar</span>
-        <span class="voz voz-c" style="--s:1.19rem" title="14 menciones">global</span>
-        <span class="voz voz-c" style="--s:1.15rem" title="13 menciones">inteligencia artificial</span>
-        <span class="voz voz-c" style="--s:1.04rem" title="11 menciones">gasto</span>
-        <span class="voz voz-b" style="--s:1.33rem" title="17 menciones">oro</span>
-        <span class="voz voz-c" style="--s:0.91rem" title="9 menciones">TPM</span>
-        <span class="voz voz-b" style="--s:1.56rem" title="23 menciones">crecimiento</span>
-        <span class="voz voz-b" style="--s:1.45rem" title="20 menciones">demanda</span>
-        <span class="voz voz-a" style="--s:2.4rem" title="50 menciones">precios</span>
-        <span class="voz voz-c" style="--s:1.15rem" title="13 menciones">deuda</span>
-        <span class="voz voz-c" style="--s:0.98rem" title="10 menciones">inflación</span>
-        <span class="voz voz-c" style="--s:1.04rem" title="11 menciones">petróleo</span>
-        <span class="voz voz-a" style="--s:2.12rem" title="40 menciones">ETF</span>
-        <span class="voz voz-c" style="--s:1.09rem" title="12 menciones">tipo de cambio</span>
-        <span class="voz voz-b" style="--s:1.28rem" title="16 menciones">shock</span>
-        <span class="voz voz-a" style="--s:1.9rem" title="33 menciones">mercado</span>
-        <span class="voz voz-a" style="--s:1.77rem" title="29 menciones">oferta</span>
-        <span class="voz voz-b" style="--s:1.56rem" title="23 menciones">inversión</span>
-        <span class="voz voz-b" style="--s:1.41rem" title="19 menciones">flujos</span>
-        <span class="voz voz-a" style="--s:1.87rem" title="32 menciones">fiscal</span>
-        <span class="voz voz-a" style="--s:1.7rem" title="27 menciones">cobre</span>
-        <span class="voz voz-c" style="--s:1.19rem" title="14 menciones">expectativas</span>
-        <span class="voz voz-c" style="--s:1.24rem" title="15 menciones">ajuste</span>
-        <span class="voz voz-c" style="--s:1.24rem" title="15 menciones">estructural</span>
-        <span class="voz voz-c" style="--s:1.09rem" title="12 menciones">energía</span>
-        <span class="voz voz-c" style="--s:0.91rem" title="9 menciones">valoración</span>
-        <span class="voz voz-b" style="--s:1.49rem" title="21 menciones">capital</span>
-        <span class="voz voz-b" style="--s:1.49rem" title="21 menciones">impuestos</span>
-        <span class="voz voz-c" style="--s:1.09rem" title="12 menciones">IPO</span>
-        <span class="voz voz-c" style="--s:0.8rem" title="8 menciones">centros de datos</span>
-        <span class="voz voz-c" style="--s:1.09rem" title="12 menciones">ingresos</span>
-        <span class="voz voz-c" style="--s:1.04rem" title="11 menciones">política monetaria</span>
-        <span class="voz voz-c" style="--s:1.09rem" title="12 menciones">riesgo</span>
-      </div>
-      <p class="nube-pie">Términos más frecuentes en el texto de los informes publicados a la fecha.</p>
-    </div>
-  </section>
 </main>
 
 <footer class="colofon">
   <div class="env">
+    <div class="pie-equipo" id="equipo">
+      <p class="rotulo">Equipo</p>
+      <ul class="equipo">
+        <li><a href="https://www.linkedin.com/in/ram%C3%B3n-mazuela-barr%C3%ADa-8b4698320/" target="_blank" rel="noopener" aria-label="Ramón Mazuela Barría en LinkedIn">Ramón Mazuela</a><span>Head of Research</span></li>
+        <li><a href="https://www.linkedin.com/in/nigonzalez/" target="_blank" rel="noopener" aria-label="Nicolás González en LinkedIn">Nicolás González</a><span>Finance Lead Researcher</span></li>
+        <li><a href="https://www.linkedin.com/in/catalina-solange-cortez-boggen-81739b15b/" target="_blank" rel="noopener" aria-label="Catalina Cortez en LinkedIn">Catalina Cortez</a><span>Macroeconomics Lead Researcher</span></li>
+        <li><a href="https://www.linkedin.com/in/daniela-olmedo-13a029318/" target="_blank" rel="noopener" aria-label="Daniela Olmedo en LinkedIn">Daniela Olmedo</a><span>Research Analyst</span></li>
+        <li><a href="https://www.linkedin.com/in/juan-parra-angel-a0b727187/" target="_blank" rel="noopener" aria-label="Juan Parra en LinkedIn">Juan Parra</a><span>Research Analyst</span></li>
+        <li><b>Lucas Valenzuela</b><span>Research Analyst</span></li>
+      </ul>
+    </div>
     <i class="buho" aria-hidden="true"></i>
     <p class="aviso">Estos informes responden a un propósito estrictamente académico y formativo, enmarcado en el quehacer universitario, y en ningún caso deben interpretarse como una recomendación o asesoría de inversión.</p>
     <p class="remate">Club de Finanzas FEN UChile · Área de Research · <a href="https://joaquin-vmo.github.io/" target="_blank" rel="noopener">joaquin-vmo.github.io</a></p>
@@ -1601,74 +1569,75 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     return (esp > max * 0.6 ? corte.slice(0, esp) : corte).replace(/[,;:.\s]+$/, "") + "…";
   }
 
-  function armarTapa() {
-    var tapa = document.getElementById("tapa");
-    if (!tapa || !informes.length) { return; }
-
-    /* Nota principal: el informe largo más reciente. */
-    var top = informes[0];
-    var pdf = top.querySelector("a.abrir");
-    document.getElementById("nota-fecha").textContent = texto(top, ".fecha");
-
-    var tit = document.getElementById("nota-tit");
-    tit.textContent = texto(top, ".rubro");
-
-    var clave = top.querySelector(".claves p");
-    document.getElementById("nota-bajada").textContent =
-      clave ? recortar(clave.textContent.trim(), 230) : "";
-
-    var abrir1 = document.getElementById("nota-abrir");
-    if (pdf) {
-      tit.href = abrir1.href = pdf.getAttribute("href");
-    } else {
-      tit.removeAttribute("href");
-      abrir1.hidden = true;
-    }
-
-    /* Secundarias: los dos flash más recientes. */
-    var caja = document.getElementById("lista-mini");
-    flashes.slice(0, 2).forEach(function (f) {
-      var enlace = f.querySelector("a.abrir");
-      var art = document.createElement("article");
-      art.className = "mini";
-
-      var alto = document.createElement("div");
-      alto.className = "mini-alto";
-
-      var fecha = document.createElement("span");
-      fecha.className = "mini-fecha";
-      fecha.textContent = texto(f, ".fecha");
-
-      var cifra = document.createElement("span");
-      cifra.className = "cifra-flash";
-      cifra.textContent = texto(f, ".cifra-flash");
-
-      alto.appendChild(fecha);
-      alto.appendChild(cifra);
-
-      var a = document.createElement("a");
-      a.className = "mini-tit";
-      a.textContent = texto(f, ".rubro");
-      if (enlace) {
-        a.href = enlace.getAttribute("href");
-        a.target = "_blank";
-        a.rel = "noopener";
-      }
-
-      art.appendChild(alto);
-      art.appendChild(a);
-      caja.appendChild(art);
-    });
-
-    if (!flashes.length) {
-      var sec = caja.parentNode;
-      if (sec) { sec.hidden = true; }
-    }
-
-    tapa.hidden = false;
+  /* ── últimas publicaciones: dos columnas armadas desde las fichas ── */
+  function fila(ficha, extra) {
+    var enlace = ficha.querySelector("a.abrir");
+    var a = document.createElement(enlace ? "a" : "div");
+    a.className = "fila";
+    if (enlace) { a.href = enlace.getAttribute("href"); a.target = "_blank"; a.rel = "noopener"; }
+    var alto = document.createElement("span");
+    alto.className = "fila-alto";
+    var f = document.createElement("span");
+    f.textContent = texto(ficha, ".fecha");
+    var k = document.createElement("i");
+    k.textContent = extra;
+    alto.appendChild(f); alto.appendChild(k);
+    var t = document.createElement("b");
+    t.textContent = texto(ficha, ".rubro");
+    a.appendChild(alto); a.appendChild(t);
+    return a;
   }
 
-  armarTapa();
+  function armarColumnas() {
+    var ci = document.getElementById("ult-informes"), cf = document.getElementById("ult-flash");
+    if (ci) {
+      informes.slice(0, 6).forEach(function (i) {
+        ci.appendChild(fila(i, texto(i, ".pliegos")));
+      });
+    }
+    if (cf) {
+      flashes.slice(0, 6).forEach(function (f) {
+        cf.appendChild(fila(f, texto(f, ".cifra-flash")));
+      });
+    }
+    fijar("n-informes-ver", String(informes.length));
+    fijar("n-flash-ver", String(flashes.length));
+  }
+
+  armarColumnas();
+
+  /* ── cifras del Banco Central (las mismas que alimentan los gráficos) ── */
+  function coma(v, dec) { return (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(dec).replace(".", ","); }
+  var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  function cifra(ind, valor, nota) {
+    var c = document.querySelector('.cifra[data-ind="' + ind + '"]');
+    if (!c) { return; }
+    c.querySelector("dd").textContent = valor;
+    c.querySelector("small").textContent = nota;
+  }
+  function bajar(ind, hacer) {
+    fetch("datos/" + ind + ".json", {cache: "no-cache"})
+      .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(hacer).catch(function () {});
+  }
+  bajar("imacec", function (d) {
+    var u = d.meses[d.meses.length - 1];
+    cifra("imacec", coma(u.imacec, 1) + "%", MESES_L[+u.mes.slice(5, 7) - 1] + ", anual");
+  });
+  bajar("ipc", function (d) {
+    var u = d.meses[d.meses.length - 1];
+    cifra("ipc", coma(u.anual, 1) + "%", MESES_L[+u.mes.slice(5, 7) - 1] + ", 12 meses");
+  });
+  bajar("tpm", function (d) {
+    var u = d.cambios[d.cambios.length - 1];
+    cifra("tpm", u.valor.toFixed(2).replace(/0$/, "").replace(".", ",") + "%",
+      "desde el " + (+u.fecha.slice(8, 10)) + " " + MESES[+u.fecha.slice(5, 7) - 1] + " " + u.fecha.slice(0, 4));
+    fijar("cifras-fecha", "Datos del Banco Central de Chile, revisados el " + (+d.actualizado.slice(8, 10)) + " " + MESES[+d.actualizado.slice(5, 7) - 1] + " " + d.actualizado.slice(0, 4));
+  });
+  bajar("empleo", function (d) {
+    var u = d.meses[d.meses.length - 1], m = +u.mes.slice(5, 7) - 1;
+    cifra("empleo", coma(u.desocupacion, 1) + "%", MESES[(m + 10) % 12] + "-" + MESES[m] + ", trimestre móvil");
+  });
 
   /* ── las dos puertas: Informes y Flash ─────────────────── */
   var puertas = Array.prototype.slice.call(document.querySelectorAll(".puerta"));
@@ -1716,6 +1685,11 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
   var irFla = document.getElementById("ir-flash");
   if (irInf) { irInf.addEventListener("click", function () { abrir("panel-informes", true); }); }
   if (irFla) { irFla.addEventListener("click", function () { abrir("panel-flash", true); }); }
+
+  /* El menú del encabezado abre el apartado que corresponde. */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ir]"), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); abrir(a.getAttribute("data-ir"), true); });
+  });
 
   /* Permite llegar directo con club-de-finanzas-fen.github.io/#flash */
   var ancla = (window.location.hash || "").replace("#", "");
@@ -2089,6 +2063,7 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
   var tictac = false;
   function paginar() {
     tictac = false;
+    if (!folio) { return; }
     var corte = window.innerHeight * 0.42;
     var n = 1;
     var vistos = 0;
