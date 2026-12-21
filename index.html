@@ -1903,7 +1903,84 @@ a.nota-tit:hover{border-bottom-color:var(--azul);}
     figura.appendChild(pie);
   }
 
-  var GRAFICOS = { imacec: dibujarImacec, ipc: dibujarIpc };
+  function dibujarTpm(d) {
+    function fmt(v) { return v.toFixed(2).replace(/0$/, "").replace(".", ","); }
+    var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    function dia(f) { return Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10)); }
+    /* el eje llega un mes y medio más allá del último dato: la tasa vigente sigue hasta la próxima reunión */
+    var fin = dia(d.ultimo_dia) + 45 * 864e5, anioIni = +d.ultimo_dia.slice(0, 4) - 3, ini = Date.UTC(anioIni, 0, 1);
+    var c = d.cambios, previo = null, tramo = [];
+    c.forEach(function (k) { if (dia(k.fecha) <= ini) { previo = k; } else if (dia(k.fecha) <= fin) { tramo.push(k); } });
+    var pts = (previo ? [{t: ini, v: previo.valor, cambio: false}] : []).concat(tramo.map(function (k, i) {
+      var antes = i ? tramo[i - 1].valor : (previo ? previo.valor : null);
+      return {t: dia(k.fecha), v: k.valor, cambio: true, sube: antes !== null && k.valor > antes, fecha: k.fecha};
+    }));
+    if (!pts.length) { figura.hidden = true; return; }
+    var vals = pts.map(function (p) { return p.v; });
+    var hi = Math.ceil(Math.max.apply(null, vals) + 0.6), lo = 0;
+
+    figura.hidden = false;
+    var W = Math.max(330, Math.min(760, figura.clientWidth - 36)), H = W < 500 ? 250 : 290, ml = 26, mr = 40, mt = 18, mb = 32;
+    var iw = W - ml - mr, ih = H - mt - mb;
+    function y(v) { return mt + (hi - v) / (hi - lo) * ih; }
+    function x(t) { return ml + (t - ini) / (fin - ini) * iw; }
+    var css = getComputedStyle(document.documentElement);
+    var azul = css.getPropertyValue("--azul").trim(), tinta = css.getPropertyValue("--tinta").trim();
+    var rojo = "#C4453B", verde = "#2E8B57";
+
+    var svg = el("svg", {"class": "gf-svg", viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Tasa de política monetaria desde " + anioIni});
+    var pasoG = hi > 8 ? 2 : 1;
+    for (var g = lo; g <= hi; g += pasoG) {
+      svg.appendChild(el("line", {"class": g === 0 ? "gf-cero" : "gf-grilla", x1: ml, x2: W - mr, y1: y(g), y2: y(g)}));
+      svg.appendChild(el("text", {x: ml - 6, y: y(g) + 4, "text-anchor": "end"}, String(g)));
+    }
+    for (var a = anioIni; a <= +d.ultimo_dia.slice(0, 4); a++) {
+      var xa = x(Date.UTC(a, 0, 1));
+      svg.appendChild(el("line", {"class": "gf-grilla", x1: xa, x2: xa, y1: mt, y2: H - mb}));
+      svg.appendChild(el("text", {x: xa + 4, y: H - mb + 16}, String(a)));
+    }
+    /* escalera: la tasa se mantiene hasta el siguiente cambio */
+    var linea = [];
+    pts.forEach(function (p, i) {
+      if (i) { linea.push(x(p.t).toFixed(1) + "," + y(pts[i - 1].v).toFixed(1)); }
+      linea.push(x(p.t).toFixed(1) + "," + y(p.v).toFixed(1));
+    });
+    var ult = pts[pts.length - 1];
+    linea.push(x(fin).toFixed(1) + "," + y(ult.v).toFixed(1));
+    svg.appendChild(el("polygon", {points: x(pts[0].t).toFixed(1) + "," + y(0) + " " + linea.join(" ") + " " + x(fin).toFixed(1) + "," + y(0), fill: azul, "fill-opacity": 0.08}));
+    svg.appendChild(el("polyline", {points: linea.join(" "), fill: "none", stroke: azul, "stroke-width": 2.4, "stroke-linejoin": "round"}));
+    var maxV = Math.max.apply(null, vals);
+    var marcado = {};
+    pts.forEach(function (p, i) {
+      if (!p.cambio) { return; }
+      svg.appendChild(el("circle", {cx: x(p.t), cy: y(p.v), r: 3.4, fill: p.sube ? rojo : verde, stroke: "var(--pliego)", "stroke-width": 1.2}));
+      if ((p.v === maxV && !marcado.max) || i === pts.length - 1) {
+        if (p.v === maxV) { marcado.max = true; }
+        svg.appendChild(el("text", {"class": "gf-valor", x: x(p.t), y: y(p.v) - 8, "text-anchor": "middle"}, fmt(p.v)));
+      }
+    });
+    if (!pts[0].cambio) { svg.appendChild(el("text", {"class": "gf-valor", x: x(pts[0].t) + 4, y: y(pts[0].v) - 6}, fmt(pts[0].v))); }
+
+    function fechaTxt(f) { return +f.slice(8, 10) + " de " + MESES_L[+f.slice(5, 7) - 1] + " de " + f.slice(0, 4); }
+    var vigente = c[c.length - 1];
+    figura.innerHTML =
+      '<p class="gf-titulo">TPM: decisiones del Banco Central desde ' + anioIni + '</p>' +
+      '<p class="gf-sub">' + d.unidad + ', vigente ' + fmt(vigente.valor) + '% desde el ' + fechaTxt(vigente.fecha) + '</p>' +
+      '<ul class="gf-leyenda">' +
+        '<li><i class="linea" style="background:' + azul + '"></i>TPM</li>' +
+        '<li><i style="background:' + rojo + ';border-radius:50%"></i>Alza</li>' +
+        '<li><i style="background:' + verde + ';border-radius:50%"></i>Recorte</li>' +
+      '</ul>';
+    figura.appendChild(svg);
+    var pie = document.createElement("p");
+    pie.className = "gf-pie";
+    pie.innerHTML = 'Cada punto es una decisión de cambio de la tasa. Fuente: ' + d.fuente + '. Dato al ' + d.ultimo_dia + ', actualizado el ' + d.actualizado + '.' +
+      (d.nota ? ' <span class="gf-aviso">' + d.nota + '</span>' : '');
+    figura.appendChild(pie);
+  }
+
+  var GRAFICOS = { imacec: dibujarImacec, ipc: dibujarIpc, tpm: dibujarTpm };
   var cacheDatos = {};
 
   function mostrarGrafico(tema) {
