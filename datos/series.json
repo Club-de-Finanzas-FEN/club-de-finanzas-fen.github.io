@@ -62,5 +62,16 @@
       }
     },
     "calculo": "Inflación anual y mensual del IPC general según la variación oficial publicada (series empalmadas del INE y del Banco Central). IPC SAE (sin alimentos ni energía) anual calculado del índice empalmado base 2023 y, hacia atrás, la variación histórica publicada."
+  },
+  "tpm": {
+    "archivo": "datos/tpm.json",
+    "indicador": "TPM",
+    "tipo": "cambios",
+    "fuente": "Banco Central de Chile, Base de Datos Estadísticos",
+    "unidad": "tasa de política monetaria, %",
+    "historia_desde": "1990-01-01",
+    "codigo": "F022.TPM.TIN.D001.NO.Z.D",
+    "buscar": [],
+    "buscar_prefijo": "F022.TPM"
   }
 }
