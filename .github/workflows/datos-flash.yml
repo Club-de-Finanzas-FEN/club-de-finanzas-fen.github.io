@@ -8,7 +8,10 @@ name: Datos flash
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # todos los días, 09:00 en Chile (horario de verano)
+    # Minutos "raros" a propósito: GitHub atrasa o se salta las corridas a la hora en punto.
+    - cron: "23 11 * * *"   # 08:23 en Chile (horario de verano): después del IPC (08:00)
+    - cron: "47 12 * * *"   # 09:47: después del Imacec y empleo (08:30 / 09:00)
+    - cron: "17 22 * * *"   # 19:17: después de la decisión de TPM (18:00)
   workflow_dispatch:
     inputs:
       completo:
