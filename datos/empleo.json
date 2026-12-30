@@ -3,7 +3,7 @@
  "fuente": "Banco Central de Chile, Base de Datos Estadísticos, con datos del INE",
  "unidad": "trimestres móviles, %",
  "historia_completa": true,
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-30",
  "empalme": {
   "desocupacion": [
    {
@@ -2982,6 +2982,12 @@
    "desocupacion": 10.0,
    "ocupados": 9351.0,
    "ocupados_var": -0.4
+  },
+  {
+   "mes": "2026-11",
+   "desocupacion": 9.7,
+   "ocupados": 9434.1,
+   "ocupados_var": 0.3
   }
  ]
 }
